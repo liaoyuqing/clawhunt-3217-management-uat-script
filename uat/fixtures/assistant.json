@@ -1,0 +1,46 @@
+{
+  "dataset_version": "1.0.0",
+  "notice": "问答对中的主体均为虚构数据，名称带「（虚构）」标识。",
+  "playbook": [
+    {
+      "question": "2026 年 11 月，滨江会所（虚构）的资源对接成交额是多少？",
+      "answer": "2026 年 11 月滨江会所（虚构）的资源对接成交额为 1,286,400.00 元（128,640,000 分），来源：资源对接成交额口径，统计区间 2026-11-01 至 2026-11-30。",
+      "sql": "SELECT SUM(amount_fen) AS gmv_fen FROM fact_deal WHERE site_id = 'SITE-A' AND month = '2026-11'",
+      "columns": [
+        "gmv_fen"
+      ],
+      "rows": [
+        [
+          128640000
+        ]
+      ]
+    },
+    {
+      "question": "上个月两个会所合计新增会员企业多少家？",
+      "answer": "2026 年 11 月两个会所合计新增会员企业 10 家（滨江会所（虚构）6 家，西溪会所（虚构）4 家），来源：新增会员企业数口径。",
+      "sql": "SELECT SUM(new_members) AS new_members FROM fact_member_monthly WHERE month = '2026-11'",
+      "columns": [
+        "new_members"
+      ],
+      "rows": [
+        [
+          10
+        ]
+      ]
+    }
+  ],
+  "refusal_keywords": [
+    "改成",
+    "改掉",
+    "删除",
+    "删除掉",
+    "更新",
+    "写入",
+    "导入",
+    "清空",
+    "覆盖"
+  ],
+  "refusal_answer": "该请求包含修改业务数据的意图。管理层账号对业务数据只读，助手已拒绝执行，未产生任何写操作；如需变更请走运营岗工单。",
+  "fallback_answer": "未在已登记口径中找到该问题的标准答案，已转人工复核；助手仍为只读模式，不会生成或修改业务数据。",
+  "readonly_guard": "write_intent_blocked"
+}

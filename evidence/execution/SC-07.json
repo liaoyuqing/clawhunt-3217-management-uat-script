@@ -1,0 +1,236 @@
+{
+  "scenario": "SC-07",
+  "title": "导出经营周报",
+  "actor": "ACC-MGT-01",
+  "executed_at": "2026-12-05T04:59:35+00:00",
+  "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
+  "steps": [
+    {
+      "no": 1,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/reports/weekly/export",
+        "query": {},
+        "body": {
+          "week_start": "2026-11-30",
+          "week_end": "2026-12-06",
+          "site_ids": [
+            "SITE-A",
+            "SITE-B"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "job_id": "JOB-A012FA42",
+          "format": "csv",
+          "row_count": 14,
+          "bytes": 889,
+          "sha256": "1eb4fcc746b8606bb8433eac9b5440aef7ee5faffb67b714b7f33d8098791c39",
+          "week_start": "2026-11-30",
+          "week_end": "2026-12-06",
+          "site_ids": [
+            "SITE-A",
+            "SITE-B"
+          ],
+          "created_at": "2026-12-05T04:59:35+00:00"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "导出格式",
+          "expected": "csv",
+          "actual": "csv",
+          "ok": true
+        },
+        {
+          "label": "导出行数",
+          "expected": "14",
+          "actual": "14",
+          "ok": true
+        },
+        {
+          "label": "校验和长度",
+          "expected": "64",
+          "actual": "64",
+          "ok": true
+        }
+      ],
+      "follow_up": {
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/reports/weekly/export/JOB-A012FA42",
+          "actor": "ACC-MGT-01"
+        },
+        "response": {
+          "status": 200,
+          "body": null,
+          "text_preview": "date,site_id,site_name,leads,contracts,gmv_fen,revenue_fen\n2026-11-30,SITE-A,滨江会所（虚构）,5,1,6400000,320000\n2026-11-30,SITE-B,西溪会所（虚构）,3,0,0,240000\n2026-12-01,SITE-A,滨江会所（虚构）,7,2,12800000,480000\n2026-12-01,SITE-B,西溪会所（虚构）,5,1,7680000,360000\n2026-12-02,SITE-A,滨江会所（虚构）,6,1,8000000,400000\n2026-12-02,SITE-B,西溪会所（虚构）,4,1,4800000,320000\n2026-12-03,SITE-A,滨江会所（虚构）,8,2,14720000,560000\n2026-12-03,SITE-B,西溪会所（虚构）,6,1,9600000,400000\n2026-12-04,SITE-A,滨江会所（虚构）,4,1,5120000,320000\n2026-12-04,SITE-B,西溪会所（虚构）,3,1,5440000,280000\n2026-12-05,SITE-A,滨江会所（虚构）,2,0,0,160000\n2026-12-05,SITE-B,西溪会所（虚构）,2,0,0,120000\n2026-12-06,SITE-A,滨江会所（虚构）,1,0,0,0\n2026-12-06,SITE-B,西溪会所（虚构）,1,0,0,0\n"
+        },
+        "checks": [
+          {
+            "label": "HTTP 状态",
+            "expected": "200",
+            "actual": "200",
+            "ok": true
+          },
+          {
+            "label": "CSV 表头",
+            "expected": "date,site_id,site_name,leads,contracts,gmv_fen,revenue_fen",
+            "actual": "date,site_id,site_name,leads,contracts,gmv_fen,revenue_fen",
+            "ok": true
+          },
+          {
+            "label": "CSV 数据行数",
+            "expected": "14",
+            "actual": "14",
+            "ok": true
+          },
+          {
+            "label": "内容校验和比对",
+            "expected": "与回执一致 1eb4fcc746b8606b…",
+            "actual": "1eb4fcc746b8606b…",
+            "ok": true
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "no": 2,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/reports/weekly/export",
+        "query": {},
+        "body": {
+          "week_start": "2026-12-06",
+          "week_end": "2026-11-30"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_RANGE",
+            "message": "周报起止日期倒置"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "INVALID_RANGE",
+          "actual": "INVALID_RANGE",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 3,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/reports/weekly/export",
+        "query": {},
+        "body": {
+          "week_start": "2026-01-05",
+          "week_end": "2026-01-11"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "RANGE_OUT_OF_COVERAGE",
+            "message": "周报仅在 2026-11-30 至 2026-12-06 有自然日数据"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "RANGE_OUT_OF_COVERAGE",
+          "actual": "RANGE_OUT_OF_COVERAGE",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 4,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/reports/weekly/export",
+        "query": {},
+        "body": {
+          "week_start": "2026-11-30",
+          "week_end": "2026-12-06",
+          "site_ids": [
+            "SITE-A"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "job_id": "JOB-7FB07B6F",
+          "format": "csv",
+          "row_count": 7,
+          "bytes": 478,
+          "sha256": "fc01799a66dc78614b81f8a3762f8f3bb02b2a170ebe963e17a1e18aa76a6441",
+          "week_start": "2026-11-30",
+          "week_end": "2026-12-06",
+          "site_ids": [
+            "SITE-A"
+          ],
+          "created_at": "2026-12-05T04:59:35+00:00"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "单会所导出行数",
+          "expected": "7",
+          "actual": "7",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    }
+  ]
+}

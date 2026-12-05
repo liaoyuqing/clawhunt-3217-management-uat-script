@@ -1,0 +1,343 @@
+{
+  "scenario": "SC-01",
+  "title": "驾驶舱北极星与核心指标查看",
+  "actor": "ACC-MGT-01",
+  "executed_at": "2026-12-05T04:59:35+00:00",
+  "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
+  "steps": [
+    {
+      "no": 1,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/north-star",
+        "query": {
+          "site_id": "SITE-A",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-30"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "north_star": {
+            "code": "GMV_FEN",
+            "label": "资源对接成交额（分）",
+            "value_fen": 128640000,
+            "value_text": "1,286,400.00",
+            "unit": "fen"
+          },
+          "scope": {
+            "site_ids": [
+              "SITE-A"
+            ],
+            "months": [
+              "2026-11"
+            ],
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30",
+            "granularity": "month"
+          },
+          "as_of": "2026-11-30"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "北极星指标编码",
+          "expected": "GMV_FEN",
+          "actual": "GMV_FEN",
+          "ok": true
+        },
+        {
+          "label": "北极星值（分）",
+          "expected": "128640000",
+          "actual": "128640000",
+          "ok": true
+        },
+        {
+          "label": "单位",
+          "expected": "fen",
+          "actual": "fen",
+          "ok": true
+        },
+        {
+          "label": "筛选回显会所",
+          "expected": "[\"SITE-A\"]",
+          "actual": "[\"SITE-A\"]",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 2,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/north-star",
+        "query": {
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-30"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "north_star": {
+            "code": "GMV_FEN",
+            "label": "资源对接成交额（分）",
+            "value_fen": 224960000,
+            "value_text": "2,249,600.00",
+            "unit": "fen"
+          },
+          "scope": {
+            "site_ids": [
+              "SITE-A",
+              "SITE-B"
+            ],
+            "months": [
+              "2026-11"
+            ],
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30",
+            "granularity": "month"
+          },
+          "as_of": "2026-11-30"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "合计北极星值（分）",
+          "expected": "224960000",
+          "actual": "224960000",
+          "ok": true
+        },
+        {
+          "label": "会所数量",
+          "expected": "2",
+          "actual": "2",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 3,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics",
+        "query": {
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-30"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "scope": {
+            "site_ids": [
+              "SITE-A",
+              "SITE-B"
+            ],
+            "months": [
+              "2026-11"
+            ],
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30",
+            "granularity": "month"
+          },
+          "editable": false,
+          "metrics": [
+            {
+              "code": "gmv_fen",
+              "label": "资源对接成交额（分）",
+              "unit": "fen",
+              "value": 224960000
+            },
+            {
+              "code": "new_members",
+              "label": "新增会员企业数",
+              "unit": "家",
+              "value": 10
+            },
+            {
+              "code": "active_members",
+              "label": "活跃会员企业数",
+              "unit": "家",
+              "value": 100
+            },
+            {
+              "code": "leads",
+              "label": "商机线索数",
+              "unit": "条",
+              "value": 214
+            },
+            {
+              "code": "conversion_bp",
+              "label": "商机转化率（bp）",
+              "unit": "bp",
+              "value": 514
+            },
+            {
+              "code": "revenue_fen",
+              "label": "营收（分）",
+              "unit": "fen",
+              "value": 14760000
+            },
+            {
+              "code": "ai_weekly_active",
+              "label": "AI 助手周活用户数",
+              "unit": "人",
+              "value": 35
+            }
+          ],
+          "dictionary": [
+            {
+              "code": "gmv_fen",
+              "label": "资源对接成交额（分）",
+              "unit": "fen",
+              "desc": "会员企业之间经平台撮合、已签约的成交金额，自然月累计，存整数分"
+            },
+            {
+              "code": "new_members",
+              "label": "新增会员企业数",
+              "unit": "家",
+              "desc": "当月完成入会审核的会员企业数量"
+            },
+            {
+              "code": "active_members",
+              "label": "活跃会员企业数",
+              "unit": "家",
+              "desc": "当月至少一次平台互动的会员企业数量"
+            },
+            {
+              "code": "leads",
+              "label": "商机线索数",
+              "unit": "条",
+              "desc": "招商与会员运营登记的商机线索条数"
+            },
+            {
+              "code": "conversion_bp",
+              "label": "商机转化率",
+              "unit": "bp",
+              "desc": "签约合同数 / 商机线索数，按万分比整数存储"
+            },
+            {
+              "code": "revenue_fen",
+              "label": "营收（分）",
+              "unit": "fen",
+              "desc": "会员费 + 服务费合计，自然月累计，存整数分"
+            },
+            {
+              "code": "ai_weekly_active",
+              "label": "AI 助手周活用户数",
+              "unit": "人",
+              "desc": "当月末周使用过员工 AI 助手的去重人数"
+            }
+          ],
+          "as_of": "2026-11-30"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "核心指标数量",
+          "expected": "7",
+          "actual": "7",
+          "ok": true
+        },
+        {
+          "label": "指标：资源对接成交额（分）",
+          "expected": "224960000",
+          "actual": "224960000",
+          "ok": true
+        },
+        {
+          "label": "指标：营收（分）",
+          "expected": "14760000",
+          "actual": "14760000",
+          "ok": true
+        },
+        {
+          "label": "指标：活跃会员企业数",
+          "expected": "100",
+          "actual": "100",
+          "ok": true
+        },
+        {
+          "label": "编辑能力开关",
+          "expected": "false",
+          "actual": "false",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 4,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/north-star",
+        "query": {
+          "date_from": "2026-12-01",
+          "date_to": "2026-11-01"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_RANGE",
+            "message": "统计区间起止倒置"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "INVALID_RANGE",
+          "actual": "INVALID_RANGE",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    }
+  ]
+}

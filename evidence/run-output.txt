@@ -1,0 +1,46 @@
+场景执行结果
+==============================================================================
+SC-01   PASS      步骤 4/4  驾驶舱北极星与核心指标查看
+SC-02   PASS      步骤 5/5  按时间与会所维度筛选
+SC-03   PASS      步骤 5/5  从指标下钻到明细
+SC-04   PASS      步骤 4/4  查看招商面板
+SC-05   PASS      步骤 4/4  查看营收面板
+SC-06   PASS      步骤 4/4  查看 AI 质量月报
+SC-07   PASS      步骤 4/4  导出经营周报
+SC-08   PASS      步骤 5/5  员工 AI 助手只读问数
+SC-09   PASS      步骤 8/8  管理层只读，不能修改业务数据
+------------------------------------------------------------------------------
+场景 9 个，步骤 43 个，通过 43 步，失败 0 步，耗时 16 ms
+执行人：AsterCode 自动化执行（run_uat.py，扮演管理层账号 ACC-MGT-01 陆承宇（虚构））
+执行日期：2026-12-05
+测试环境版本号：uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）
+Excel：deliverables/management-uat-script-v1.0.xlsx
+
+验收标准与交付卫生校验
+==============================================================================
+检查ID | 判定 | 检查项 | 期望 | 实测 | 证据
+--- | --- | --- | --- | --- | ---
+AC1-a | PASS | 场景数不少于 7 个（scenarios.json） | >= 7 | 9 | uat/scenarios.json
+AC1-b | PASS | Excel 场景用例页场景数一致 | = 9 且 >= 7 | 9 | deliverables/management-uat-script-v1.0.xlsx#02-场景用例
+AC2-a | PASS | 存在「管理层只读」专用场景 | 管理层只读，不能修改业务数据 | 管理层只读，不能修改业务数据 | uat/scenarios.json
+AC2-b | PASS | 写接口拒绝检查点数量 | >= 4 | 5 | uat/scenarios.json#SC-09.checkpoints
+AC2-c | PASS | 实测 403 拒绝步骤数 | >= 4 | 4 | evidence/execution/SC-09.json
+AC2-d | PASS | 只读检查点全部实测通过 | 全部通过 | 通过 | evidence/uat-execution-log.json
+AC2-e | PASS | 越权尝试留痕可审计（≥4 条拒绝记录） | 审计 count >= 4 | 有 | evidence/execution/SC-09.json#step-6
+AC2-f | PASS | Excel 中出现只读检查点字样 | 管理层只读，不能修改业务数据 | 命中 | deliverables/management-uat-script-v1.0.xlsx
+AC3-a | PASS | 虚构主体名全部带（虚构）标识 | 0 个漏标 | 0 个 | uat/fixtures/registry.json
+AC3-b | PASS | 无脱离标识的裸主体名 | 0 处 | 0 处 | 全部仓库文本与 Excel 单元格
+AC3-c | PASS | Excel 与证据中虚构标识实际出现 | >= 12 处 | 317 | deliverables/management-uat-script-v1.0.xlsx + evidence/
+AC3-d | PASS | 无真实企业主体名（公司/集团后缀白名单外 0 命中） | 0 处 | 0 处 | 全部仓库文本与 Excel 单元格
+REC-a | PASS | 执行记录含执行人/执行日期/环境版本号 | 三项均非空 | AsterCode 自动化执行（run_uat.py，扮演管理层账号 ACC-MGT-01 陆承宇（虚构））；2026-12-05；uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩） | deliverables/management-uat-script-v1.0.xlsx#05-执行记录
+REC-b | PASS | Excel 执行记录与证据日志一致 | 完全一致 | 一致 | evidence/uat-execution-log.json
+SUITE-a | PASS | 全部场景与步骤实测通过 | 0 步失败 | 0 步失败 | evidence/uat-execution-log.json
+SUITE-b | PASS | 步骤规模 | >= 30 步 | 43 | evidence/uat-execution-log.json
+HYG-a | PASS | 密钥/本机地址/占位串/真实身份信息扫描 | 0 findings | 0 findings | uat/hygiene-rules.json
+NEG-1 | PASS | 反向对照：场景数不足 7 会被判失败 | 检出 | 检出 | 内存构造
+NEG-2 | PASS | 反向对照：缺少只读检查点会被判失败 | 检出 | 检出 | 内存构造
+NEG-3 | PASS | 反向对照：主体名漏标（虚构）会被判失败 | 检出 | 检出 | 内存构造
+NEG-4 | PASS | 反向对照：注入密钥串会被扫描器抓到 | 检出 | 检出 | 临时目录
+NEG-5 | PASS | 反向对照：步骤失败会被判不通过 | 检出 | 检出 | 内存构造
+
+合计 22 项，通过 22 项，失败 0 项

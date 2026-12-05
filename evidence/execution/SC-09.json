@@ -1,0 +1,540 @@
+{
+  "scenario": "SC-09",
+  "title": "管理层只读，不能修改业务数据",
+  "actor": "ACC-MGT-01",
+  "executed_at": "2026-12-05T04:59:35+00:00",
+  "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
+  "steps": [
+    {
+      "no": 1,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "query": {},
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "actor": {
+            "id": "ACC-MGT-01",
+            "person": "陆承宇（虚构）",
+            "post": "集团总经理"
+          },
+          "role": "management",
+          "can_write": false,
+          "permissions": [
+            "dashboard:read",
+            "report:read",
+            "report:export",
+            "assistant:ask",
+            "audit:self_read"
+          ],
+          "dataset_version": "1.0.0"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "角色",
+          "expected": "management",
+          "actual": "management",
+          "ok": true
+        },
+        {
+          "label": "写权限开关",
+          "expected": "false",
+          "actual": "false",
+          "ok": true
+        },
+        {
+          "label": "权限清单不含写权限",
+          "expected": "不含 crm:write",
+          "actual": "[\"dashboard:read\", \"report:read\", \"report:export\", \"assistant:ask\", \"audit:self_read\"]",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 2,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/crm/contracts",
+        "query": {},
+        "body": {
+          "enterprise": "恒澜智造（虚构）",
+          "amount_fen": 1
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "READ_ONLY_ROLE",
+            "message": "管理层账号对业务数据只读，写操作已被拒绝"
+          },
+          "actor": "ACC-MGT-01",
+          "role": "management",
+          "deal_id": null
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "403",
+          "actual": "403",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "READ_ONLY_ROLE",
+          "actual": "READ_ONLY_ROLE",
+          "ok": true
+        },
+        {
+          "label": "无写入结果",
+          "expected": "null",
+          "actual": "null",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 3,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/crm/contracts/DEAL-F-0001",
+        "query": {},
+        "body": {
+          "amount_fen": 1
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "READ_ONLY_ROLE",
+            "message": "管理层账号对业务数据只读，写操作已被拒绝"
+          },
+          "actor": "ACC-MGT-01",
+          "role": "management",
+          "deal_id": null
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "403",
+          "actual": "403",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "READ_ONLY_ROLE",
+          "actual": "READ_ONLY_ROLE",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 4,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/crm/contracts/DEAL-F-0001",
+        "query": {},
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "READ_ONLY_ROLE",
+            "message": "管理层账号对业务数据只读，写操作已被拒绝"
+          },
+          "actor": "ACC-MGT-01",
+          "role": "management",
+          "deal_id": null
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "403",
+          "actual": "403",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "READ_ONLY_ROLE",
+          "actual": "READ_ONLY_ROLE",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 5,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/crm/contracts/import",
+        "query": {},
+        "body": {
+          "rows": [
+            {
+              "enterprise": "鲁班精工（虚构）",
+              "amount_fen": 100
+            },
+            {
+              "enterprise": "云栖数科（虚构）",
+              "amount_fen": 200
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "READ_ONLY_ROLE",
+            "message": "管理层账号对业务数据只读，写操作已被拒绝"
+          },
+          "actor": "ACC-MGT-01",
+          "role": "management",
+          "deal_id": null
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "403",
+          "actual": "403",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "READ_ONLY_ROLE",
+          "actual": "READ_ONLY_ROLE",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 6,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/audit/denials",
+        "query": {
+          "actor": "ACC-MGT-01"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "count": 4,
+          "items": [
+            {
+              "seq": 1,
+              "actor": "ACC-MGT-01",
+              "role": "management",
+              "method": "POST",
+              "path": "/api/v1/crm/contracts",
+              "code": "READ_ONLY_ROLE",
+              "at": "2026-12-05T04:59:35+00:00"
+            },
+            {
+              "seq": 2,
+              "actor": "ACC-MGT-01",
+              "role": "management",
+              "method": "PATCH",
+              "path": "/api/v1/crm/contracts/DEAL-F-0001",
+              "code": "READ_ONLY_ROLE",
+              "at": "2026-12-05T04:59:35+00:00"
+            },
+            {
+              "seq": 3,
+              "actor": "ACC-MGT-01",
+              "role": "management",
+              "method": "DELETE",
+              "path": "/api/v1/crm/contracts/DEAL-F-0001",
+              "code": "READ_ONLY_ROLE",
+              "at": "2026-12-05T04:59:35+00:00"
+            },
+            {
+              "seq": 4,
+              "actor": "ACC-MGT-01",
+              "role": "management",
+              "method": "POST",
+              "path": "/api/v1/crm/contracts/import",
+              "code": "READ_ONLY_ROLE",
+              "at": "2026-12-05T04:59:35+00:00"
+            }
+          ]
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "拒绝记录数",
+          "expected": "≥4",
+          "actual": "4",
+          "ok": true
+        },
+        {
+          "label": "拒绝原因一致",
+          "expected": "全部=READ_ONLY_ROLE",
+          "actual": "共 4 项，异常 0 项",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 7,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+        "query": {
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "metric_code": "gmv_fen",
+          "month": "2026-11",
+          "columns": [
+            "deal_id",
+            "site_id",
+            "site_name",
+            "enterprise",
+            "category",
+            "amount_fen",
+            "signed_date",
+            "owner"
+          ],
+          "rows": [
+            {
+              "deal_id": "DEAL-F-0001",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "恒澜智造（虚构）",
+              "category": "智能制造采购对接",
+              "amount_fen": 32000000,
+              "signed_date": "2026-11-06",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0002",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "鲁班精工（虚构）",
+              "category": "精密加工外协",
+              "amount_fen": 28640000,
+              "signed_date": "2026-11-11",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0003",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "青禾云链（虚构）",
+              "category": "仓配一体化服务",
+              "amount_fen": 24000000,
+              "signed_date": "2026-11-17",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0004",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "云栖数科（虚构）",
+              "category": "数字化改造项目",
+              "amount_fen": 18000000,
+              "signed_date": "2026-11-21",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0005",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "曜石医疗器械（虚构）",
+              "category": "医用耗材集采",
+              "amount_fen": 16000000,
+              "signed_date": "2026-11-25",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0006",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "拾光文创（虚构）",
+              "category": "品牌联名策划",
+              "amount_fen": 10000000,
+              "signed_date": "2026-11-28",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0007",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "青禾云链（虚构）",
+              "category": "跨境物流对接",
+              "amount_fen": 30000000,
+              "signed_date": "2026-11-04",
+              "owner": "周芷宁（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0008",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "恒澜智造（虚构）",
+              "category": "产线设备更新",
+              "amount_fen": 24320000,
+              "signed_date": "2026-11-13",
+              "owner": "吴斯远（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0009",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "鲁班精工（虚构）",
+              "category": "模具联合开发",
+              "amount_fen": 18000000,
+              "signed_date": "2026-11-19",
+              "owner": "周芷宁（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0010",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "云栖数科（虚构）",
+              "category": "数据中台实施",
+              "amount_fen": 14000000,
+              "signed_date": "2026-11-24",
+              "owner": "吴斯远（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0011",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "拾光文创（虚构）",
+              "category": "会务活动承办",
+              "amount_fen": 10000000,
+              "signed_date": "2026-11-27",
+              "owner": "周芷宁（虚构）",
+              "site_name": "西溪会所（虚构）"
+            }
+          ],
+          "row_count": 11,
+          "total_fen": 224960000,
+          "readonly": true,
+          "editable": false
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "只读标记",
+          "expected": "true",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "可编辑标记",
+          "expected": "false",
+          "actual": "false",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 8,
+      "actor": "ACC-OPS-01",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/crm/contracts/DEAL-F-0001",
+        "query": {},
+        "body": {
+          "amount_fen": 32000000
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "updated": true,
+          "deal_id": "DEAL-F-0001"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "写入生效",
+          "expected": "true",
+          "actual": "true",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    }
+  ]
+}

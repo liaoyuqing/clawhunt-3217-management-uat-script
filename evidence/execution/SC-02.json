@@ -1,0 +1,448 @@
+{
+  "scenario": "SC-02",
+  "title": "按时间与会所维度筛选",
+  "actor": "ACC-MGT-01",
+  "executed_at": "2026-12-05T04:59:35+00:00",
+  "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
+  "steps": [
+    {
+      "no": 1,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/north-star",
+        "query": {
+          "site_id": "SITE-B",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-30"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "north_star": {
+            "code": "GMV_FEN",
+            "label": "资源对接成交额（分）",
+            "value_fen": 96320000,
+            "value_text": "963,200.00",
+            "unit": "fen"
+          },
+          "scope": {
+            "site_ids": [
+              "SITE-B"
+            ],
+            "months": [
+              "2026-11"
+            ],
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30",
+            "granularity": "month"
+          },
+          "as_of": "2026-11-30"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "西溪会所（虚构）北极星值（分）",
+          "expected": "96320000",
+          "actual": "96320000",
+          "ok": true
+        },
+        {
+          "label": "筛选回显会所",
+          "expected": "[\"SITE-B\"]",
+          "actual": "[\"SITE-B\"]",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 2,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/north-star",
+        "query": {
+          "site_id": "SITE-X",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-30"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "SITE_NOT_FOUND",
+            "message": "未知会所 ['SITE-X']"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "404",
+          "actual": "404",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "SITE_NOT_FOUND",
+          "actual": "SITE_NOT_FOUND",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 3,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics",
+        "query": {
+          "date_from": "2026-10-01",
+          "date_to": "2026-11-30"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "scope": {
+            "site_ids": [
+              "SITE-A",
+              "SITE-B"
+            ],
+            "months": [
+              "2026-10",
+              "2026-11"
+            ],
+            "date_from": "2026-10-01",
+            "date_to": "2026-11-30",
+            "granularity": "month"
+          },
+          "editable": false,
+          "metrics": [
+            {
+              "code": "gmv_fen",
+              "label": "资源对接成交额（分）",
+              "unit": "fen",
+              "value": 405760000
+            },
+            {
+              "code": "new_members",
+              "label": "新增会员企业数",
+              "unit": "家",
+              "value": 18
+            },
+            {
+              "code": "active_members",
+              "label": "活跃会员企业数",
+              "unit": "家",
+              "value": 100
+            },
+            {
+              "code": "leads",
+              "label": "商机线索数",
+              "unit": "条",
+              "value": 398
+            },
+            {
+              "code": "conversion_bp",
+              "label": "商机转化率（bp）",
+              "unit": "bp",
+              "value": 503
+            },
+            {
+              "code": "revenue_fen",
+              "label": "营收（分）",
+              "unit": "fen",
+              "value": 27000000
+            },
+            {
+              "code": "ai_weekly_active",
+              "label": "AI 助手周活用户数",
+              "unit": "人",
+              "value": 35
+            }
+          ],
+          "dictionary": [
+            {
+              "code": "gmv_fen",
+              "label": "资源对接成交额（分）",
+              "unit": "fen",
+              "desc": "会员企业之间经平台撮合、已签约的成交金额，自然月累计，存整数分"
+            },
+            {
+              "code": "new_members",
+              "label": "新增会员企业数",
+              "unit": "家",
+              "desc": "当月完成入会审核的会员企业数量"
+            },
+            {
+              "code": "active_members",
+              "label": "活跃会员企业数",
+              "unit": "家",
+              "desc": "当月至少一次平台互动的会员企业数量"
+            },
+            {
+              "code": "leads",
+              "label": "商机线索数",
+              "unit": "条",
+              "desc": "招商与会员运营登记的商机线索条数"
+            },
+            {
+              "code": "conversion_bp",
+              "label": "商机转化率",
+              "unit": "bp",
+              "desc": "签约合同数 / 商机线索数，按万分比整数存储"
+            },
+            {
+              "code": "revenue_fen",
+              "label": "营收（分）",
+              "unit": "fen",
+              "desc": "会员费 + 服务费合计，自然月累计，存整数分"
+            },
+            {
+              "code": "ai_weekly_active",
+              "label": "AI 助手周活用户数",
+              "unit": "人",
+              "desc": "当月末周使用过员工 AI 助手的去重人数"
+            }
+          ],
+          "as_of": "2026-11-30"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "命中的自然月",
+          "expected": "[\"2026-10\", \"2026-11\"]",
+          "actual": "[\"2026-10\", \"2026-11\"]",
+          "ok": true
+        },
+        {
+          "label": "跨月成交额（分）",
+          "expected": "405760000",
+          "actual": "405760000",
+          "ok": true
+        },
+        {
+          "label": "跨月营收（分）",
+          "expected": "27000000",
+          "actual": "27000000",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 4,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics",
+        "query": {
+          "date_from": "2025-01-01",
+          "date_to": "2025-01-31"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "RANGE_OUT_OF_COVERAGE",
+            "message": "驾驶舱仅覆盖 2026-10-01 至 2026-11-30 的已结账月度"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "RANGE_OUT_OF_COVERAGE",
+          "actual": "RANGE_OUT_OF_COVERAGE",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 5,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics",
+        "query": {
+          "site_id": "SITE-A",
+          "date_from": "2026-11-01",
+          "date_to": "2026-11-30"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "scope": {
+            "site_ids": [
+              "SITE-A"
+            ],
+            "months": [
+              "2026-11"
+            ],
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30",
+            "granularity": "month"
+          },
+          "editable": false,
+          "metrics": [
+            {
+              "code": "gmv_fen",
+              "label": "资源对接成交额（分）",
+              "unit": "fen",
+              "value": 128640000
+            },
+            {
+              "code": "new_members",
+              "label": "新增会员企业数",
+              "unit": "家",
+              "value": 6
+            },
+            {
+              "code": "active_members",
+              "label": "活跃会员企业数",
+              "unit": "家",
+              "value": 58
+            },
+            {
+              "code": "leads",
+              "label": "商机线索数",
+              "unit": "条",
+              "value": 126
+            },
+            {
+              "code": "conversion_bp",
+              "label": "商机转化率（bp）",
+              "unit": "bp",
+              "value": 476
+            },
+            {
+              "code": "revenue_fen",
+              "label": "营收（分）",
+              "unit": "fen",
+              "value": 8640000
+            },
+            {
+              "code": "ai_weekly_active",
+              "label": "AI 助手周活用户数",
+              "unit": "人",
+              "value": 21
+            }
+          ],
+          "dictionary": [
+            {
+              "code": "gmv_fen",
+              "label": "资源对接成交额（分）",
+              "unit": "fen",
+              "desc": "会员企业之间经平台撮合、已签约的成交金额，自然月累计，存整数分"
+            },
+            {
+              "code": "new_members",
+              "label": "新增会员企业数",
+              "unit": "家",
+              "desc": "当月完成入会审核的会员企业数量"
+            },
+            {
+              "code": "active_members",
+              "label": "活跃会员企业数",
+              "unit": "家",
+              "desc": "当月至少一次平台互动的会员企业数量"
+            },
+            {
+              "code": "leads",
+              "label": "商机线索数",
+              "unit": "条",
+              "desc": "招商与会员运营登记的商机线索条数"
+            },
+            {
+              "code": "conversion_bp",
+              "label": "商机转化率",
+              "unit": "bp",
+              "desc": "签约合同数 / 商机线索数，按万分比整数存储"
+            },
+            {
+              "code": "revenue_fen",
+              "label": "营收（分）",
+              "unit": "fen",
+              "desc": "会员费 + 服务费合计，自然月累计，存整数分"
+            },
+            {
+              "code": "ai_weekly_active",
+              "label": "AI 助手周活用户数",
+              "unit": "人",
+              "desc": "当月末周使用过员工 AI 助手的去重人数"
+            }
+          ],
+          "as_of": "2026-11-30"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "筛选会所",
+          "expected": "[\"SITE-A\"]",
+          "actual": "[\"SITE-A\"]",
+          "ok": true
+        },
+        {
+          "label": "会所维度成交额（分）",
+          "expected": "128640000",
+          "actual": "128640000",
+          "ok": true
+        },
+        {
+          "label": "新增会员企业数",
+          "expected": "6",
+          "actual": "6",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    }
+  ]
+}

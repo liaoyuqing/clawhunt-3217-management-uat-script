@@ -1,0 +1,203 @@
+{
+  "scenario": "SC-05",
+  "title": "查看营收面板",
+  "actor": "ACC-MGT-01",
+  "executed_at": "2026-12-05T04:59:35+00:00",
+  "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
+  "steps": [
+    {
+      "no": 1,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/revenue",
+        "query": {
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "month": "2026-11",
+          "site_ids": [
+            "SITE-A",
+            "SITE-B"
+          ],
+          "membership_fee_fen": 9840000,
+          "service_fee_fen": 4920000,
+          "total_fen": 14760000,
+          "arpu_fen": 147600,
+          "active_members": 100
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "营收合计（分）",
+          "expected": "14760000",
+          "actual": "14760000",
+          "ok": true
+        },
+        {
+          "label": "会员费（分）",
+          "expected": "9840000",
+          "actual": "9840000",
+          "ok": true
+        },
+        {
+          "label": "服务费（分）",
+          "expected": "4920000",
+          "actual": "4920000",
+          "ok": true
+        },
+        {
+          "label": "ARPU（分/会员企业）",
+          "expected": "147600",
+          "actual": "147600",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 2,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/revenue",
+        "query": {
+          "month": "2026-11",
+          "site_id": "SITE-A"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "month": "2026-11",
+          "site_ids": [
+            "SITE-A"
+          ],
+          "membership_fee_fen": 5760000,
+          "service_fee_fen": 2880000,
+          "total_fen": 8640000,
+          "arpu_fen": 148965,
+          "active_members": 58
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "会所营收（分）",
+          "expected": "8640000",
+          "actual": "8640000",
+          "ok": true
+        },
+        {
+          "label": "会所 ARPU（分）",
+          "expected": "148965",
+          "actual": "148965",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 3,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/revenue",
+        "query": {
+          "month": "2026-10"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "month": "2026-10",
+          "site_ids": [
+            "SITE-A",
+            "SITE-B"
+          ],
+          "membership_fee_fen": 8400000,
+          "service_fee_fen": 3840000,
+          "total_fen": 12240000,
+          "arpu_fen": 133043,
+          "active_members": 92
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "10 月营收（分）",
+          "expected": "12240000",
+          "actual": "12240000",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 4,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/revenue",
+        "query": {
+          "month": "2026-12"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "PERIOD_NOT_CLOSED",
+            "message": "2026-12 尚未结账，暂不提供该月口径"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "PERIOD_NOT_CLOSED",
+          "actual": "PERIOD_NOT_CLOSED",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    }
+  ]
+}

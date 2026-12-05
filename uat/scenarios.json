@@ -1,0 +1,1612 @@
+{
+  "suite": "管理层岗位 UAT 脚本",
+  "suite_version": "1.0.0",
+  "target": "会员空间平台 · 管理驾驶舱（S3-DASH）接口桩 v1.0 + 员工 AI 助手只读问数",
+  "dataset": "uat/fixtures（全部虚构数据，主体名统一带「（虚构）」）",
+  "roles_covered": [
+    "management"
+  ],
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "title": "驾驶舱北极星与核心指标查看",
+      "module": "管理驾驶舱",
+      "role": "management",
+      "actor": "ACC-MGT-01",
+      "preconditions": "接口桩已导入 2026-10、2026-11 虚构经营数据；管理层账号 ACC-MGT-01（陆承宇（虚构））已登录并进入驾驶舱首页",
+      "purpose": "验证管理层进入驾驶舱即可看到北极星指标与 7 项核心指标，且数值与该期间已结账月度的虚构数据一致",
+      "steps": [
+        {
+          "no": 1,
+          "action": "GET /api/v1/dashboard/north-star?site_id=SITE-A&date_from=2026-11-01&date_to=2026-11-30",
+          "expected": "HTTP 200；north_star.code=GMV_FEN；value_fen=128640000（1,286,400.00 元）；unit=fen；scope.site_ids=[SITE-A]",
+          "failure_look": "页面北极星显示为空/0；或数值与其他会所口径混淆；或返回 500 且前端停留在骨架屏",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.north_star.code",
+              "expected": "GMV_FEN",
+              "label": "北极星指标编码"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.north_star.value_fen",
+              "expected": 128640000,
+              "label": "北极星值（分）"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.north_star.unit",
+              "expected": "fen",
+              "label": "单位"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.scope.site_ids",
+              "expected": [
+                "SITE-A"
+              ],
+              "label": "筛选回显会所"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/north-star",
+          "query": {
+            "site_id": "SITE-A",
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30"
+          }
+        },
+        {
+          "no": 2,
+          "action": "GET /api/v1/dashboard/north-star?date_from=2026-11-01&date_to=2026-11-30（不传会所=全部）",
+          "expected": "HTTP 200；value_fen=224960000（两个会所合计）；scope.site_ids 含 2 个会所",
+          "failure_look": "合计值只等于单个会所；或未传 site_id 时返回 400/500",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.north_star.value_fen",
+              "expected": 224960000,
+              "label": "合计北极星值（分）"
+            },
+            {
+              "op": "json_len",
+              "path": "body.scope.site_ids",
+              "expected": 2,
+              "label": "会所数量"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/north-star",
+          "query": {
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30"
+          }
+        },
+        {
+          "no": 3,
+          "action": "GET /api/v1/dashboard/metrics?date_from=2026-11-01&date_to=2026-11-30",
+          "expected": "HTTP 200；返回 7 项核心指标；gmv_fen=224960000；revenue_fen=14760000；editable=false",
+          "failure_look": "指标卡缺项、金额按元返回（数量级少两位）、页面出现「编辑」入口",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_len",
+              "path": "body.metrics",
+              "expected": 7,
+              "label": "核心指标数量"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "gmv_fen"
+              },
+              "field": "value",
+              "expected": 224960000,
+              "label": "指标：资源对接成交额（分）"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "revenue_fen"
+              },
+              "field": "value",
+              "expected": 14760000,
+              "label": "指标：营收（分）"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "active_members"
+              },
+              "field": "value",
+              "expected": 100,
+              "label": "指标：活跃会员企业数"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.editable",
+              "expected": false,
+              "label": "编辑能力开关"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics",
+          "query": {
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30"
+          }
+        },
+        {
+          "no": 4,
+          "action": "GET /api/v1/dashboard/north-star?date_from=2026-12-01&date_to=2026-11-01（边界：起止倒置）",
+          "expected": "HTTP 400；error.code=INVALID_RANGE；前端提示「统计区间不合法」且不展示旧数据",
+          "failure_look": "返回 200 并用倒置区间算出 0 或负数；或抛 500 白屏",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 400,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "INVALID_RANGE",
+              "label": "错误码"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/north-star",
+          "query": {
+            "date_from": "2026-12-01",
+            "date_to": "2026-11-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SC-02",
+      "title": "按时间与会所维度筛选",
+      "module": "管理驾驶舱 · 筛选器",
+      "role": "management",
+      "actor": "ACC-MGT-01",
+      "preconditions": "同 SC-01；驾驶舱已加载，筛选器可选会所与自然月区间",
+      "purpose": "验证时间区间与会所维度筛选对指标口径的影响，以及非法筛选值的边界提示",
+      "steps": [
+        {
+          "no": 1,
+          "action": "GET /api/v1/dashboard/north-star?site_id=SITE-B&date_from=2026-11-01&date_to=2026-11-30",
+          "expected": "HTTP 200；value_fen=96320000；scope.site_ids=[SITE-B]",
+          "failure_look": "切换会所后数值仍为滨江会所（虚构）的数值；或未刷新仍显示合计",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.north_star.value_fen",
+              "expected": 96320000,
+              "label": "西溪会所（虚构）北极星值（分）"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.scope.site_ids",
+              "expected": [
+                "SITE-B"
+              ],
+              "label": "筛选回显会所"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/north-star",
+          "query": {
+            "site_id": "SITE-B",
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30"
+          }
+        },
+        {
+          "no": 2,
+          "action": "GET /api/v1/dashboard/north-star?site_id=SITE-X&date_from=2026-11-01&date_to=2026-11-30（边界：不存在的会所）",
+          "expected": "HTTP 404；error.code=SITE_NOT_FOUND；前端提示会所不存在并保留原筛选",
+          "failure_look": "静默返回 0 或空数组（管理层误判为业务归零）；或透出接口栈信息",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 404,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "SITE_NOT_FOUND",
+              "label": "错误码"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/north-star",
+          "query": {
+            "site_id": "SITE-X",
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30"
+          }
+        },
+        {
+          "no": 3,
+          "action": "GET /api/v1/dashboard/metrics?date_from=2026-10-01&date_to=2026-11-30（跨两个月）",
+          "expected": "HTTP 200；scope.months=[2026-10,2026-11]；gmv_fen=405760000；revenue_fen=27000000",
+          "failure_look": "跨月区间只统计首月；或把两个月合并成一条却漏掉 10 月数据",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.scope.months",
+              "expected": [
+                "2026-10",
+                "2026-11"
+              ],
+              "label": "命中的自然月"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "gmv_fen"
+              },
+              "field": "value",
+              "expected": 405760000,
+              "label": "跨月成交额（分）"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "revenue_fen"
+              },
+              "field": "value",
+              "expected": 27000000,
+              "label": "跨月营收（分）"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics",
+          "query": {
+            "date_from": "2026-10-01",
+            "date_to": "2026-11-30"
+          }
+        },
+        {
+          "no": 4,
+          "action": "GET /api/v1/dashboard/metrics?date_from=2025-01-01&date_to=2025-01-31（边界：数据覆盖之外）",
+          "expected": "HTTP 400；error.code=RANGE_OUT_OF_COVERAGE；前端提示可选区间为 2026-10 至 2026-11",
+          "failure_look": "返回 200 全 0，管理层把「无数据」读成「业绩为零」",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 400,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "RANGE_OUT_OF_COVERAGE",
+              "label": "错误码"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics",
+          "query": {
+            "date_from": "2025-01-01",
+            "date_to": "2025-01-31"
+          }
+        },
+        {
+          "no": 5,
+          "action": "GET /api/v1/dashboard/metrics?site_id=SITE-A&date_from=2026-11-01&date_to=2026-11-30",
+          "expected": "HTTP 200；scope.site_ids=[SITE-A]；gmv_fen=128640000；new_members=6",
+          "failure_look": "会所筛选只作用于图表不作用于指标卡（两处口径不一致）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.scope.site_ids",
+              "expected": [
+                "SITE-A"
+              ],
+              "label": "筛选会所"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "gmv_fen"
+              },
+              "field": "value",
+              "expected": 128640000,
+              "label": "会所维度成交额（分）"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "new_members"
+              },
+              "field": "value",
+              "expected": 6,
+              "label": "新增会员企业数"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics",
+          "query": {
+            "site_id": "SITE-A",
+            "date_from": "2026-11-01",
+            "date_to": "2026-11-30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SC-03",
+      "title": "从指标下钻到明细",
+      "module": "管理驾驶舱 · 下钻",
+      "role": "management",
+      "actor": "ACC-MGT-01",
+      "preconditions": "驾驶舱指标卡已展示 2026-11 数据；下钻明细来自 fact_deal 明细表",
+      "purpose": "验证点指标可下钻到成交明细，明细合计与指标值一致，且明细页对管理层只读",
+      "steps": [
+        {
+          "no": 1,
+          "action": "GET /api/v1/dashboard/metrics/gmv_fen/drilldown?site_id=SITE-A&month=2026-11",
+          "expected": "HTTP 200；row_count=6；total_fen=128640000；readonly=true",
+          "failure_look": "下钻列表为空；或合计与指标卡不一致（管理层对不上账）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.row_count",
+              "expected": 6,
+              "label": "明细行数"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.total_fen",
+              "expected": 128640000,
+              "label": "明细合计（分）"
+            },
+            {
+              "op": "sum_equals",
+              "path": "body.rows",
+              "field": "amount_fen",
+              "total_path": "body.total_fen",
+              "label": "明细逐行求和校验"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.readonly",
+              "expected": true,
+              "label": "只读标记"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+          "query": {
+            "site_id": "SITE-A",
+            "month": "2026-11"
+          }
+        },
+        {
+          "no": 2,
+          "action": "GET /api/v1/dashboard/metrics/gmv_fen/drilldown?month=2026-11（全部会所）",
+          "expected": "HTTP 200；row_count=11；total_fen=224960000",
+          "failure_look": "合计会所下钻漏行（只取第一个会所）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.row_count",
+              "expected": 11,
+              "label": "明细行数"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.total_fen",
+              "expected": 224960000,
+              "label": "明细合计（分）"
+            },
+            {
+              "op": "sum_equals",
+              "path": "body.rows",
+              "field": "amount_fen",
+              "total_path": "body.total_fen",
+              "label": "明细逐行求和校验"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+          "query": {
+            "month": "2026-11"
+          }
+        },
+        {
+          "no": 3,
+          "action": "GET /api/v1/dashboard/metrics/leads/drilldown?month=2026-11（边界：不可下钻指标）",
+          "expected": "HTTP 422；error.code=METRIC_NOT_DRILLABLE；前端不展示下钻箭头",
+          "failure_look": "对不可下钻指标返回空列表，用户以为「当月无商机」",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 422,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "METRIC_NOT_DRILLABLE",
+              "label": "错误码"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics/leads/drilldown",
+          "query": {
+            "month": "2026-11"
+          }
+        },
+        {
+          "no": 4,
+          "action": "GET /api/v1/dashboard/metrics/gmv_fen/drilldown?month=2026-11（明细列完整性）",
+          "expected": "HTTP 200；列含 deal_id/enterprise/amount_fen/signed_date/owner；每行 enterprise 与 owner 均带「（虚构）」标识",
+          "failure_look": "明细缺少签约主体或业务员；或出现未加虚构标识的主体名",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_in",
+              "path": "body.columns",
+              "expected": [
+                "deal_id",
+                "enterprise",
+                "amount_fen",
+                "signed_date",
+                "owner"
+              ],
+              "label": "明细列"
+            },
+            {
+              "op": "json_all_suffix",
+              "path": "body.rows[*].enterprise",
+              "suffix": "（虚构）",
+              "label": "企业名虚构标识"
+            },
+            {
+              "op": "json_all_suffix",
+              "path": "body.rows[*].owner",
+              "suffix": "（虚构）",
+              "label": "业务员名虚构标识"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+          "query": {
+            "month": "2026-11"
+          }
+        },
+        {
+          "no": 5,
+          "action": "GET /api/v1/dashboard/metrics/gmv_fen/drilldown?month=2026-12（边界：未结账月度）",
+          "expected": "HTTP 400；error.code=PERIOD_NOT_CLOSED；提示 12 月未结账、暂不可下钻",
+          "failure_look": "返回 200 空明细，被误读成 12 月无成交",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 400,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "PERIOD_NOT_CLOSED",
+              "label": "错误码"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+          "query": {
+            "month": "2026-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SC-04",
+      "title": "查看招商面板",
+      "module": "管理驾驶舱 · 招商",
+      "role": "management",
+      "actor": "ACC-MGT-01",
+      "preconditions": "2026-11 招商数据已导入（商机、到访、签约）",
+      "purpose": "验证招商面板的线索、到访、签约与转化率口径，以及会所维度筛选与非法月份的边界",
+      "steps": [
+        {
+          "no": 1,
+          "action": "GET /api/v1/dashboard/investment?month=2026-11",
+          "expected": "HTTP 200；leads=214；visits=56；contracts=11；conversion_bp=514（5.14%）",
+          "failure_look": "转化率按百分比存成 5.14（口径错 100 倍）；或签约数大于线索数",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.leads",
+              "expected": 214,
+              "label": "商机线索数"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.visits",
+              "expected": 56,
+              "label": "到访数"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.contracts",
+              "expected": 11,
+              "label": "签约数"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.conversion_bp",
+              "expected": 514,
+              "label": "商机转化率（bp）"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/investment",
+          "query": {
+            "month": "2026-11"
+          }
+        },
+        {
+          "no": 2,
+          "action": "GET /api/v1/dashboard/investment?month=2026-11&site_id=SITE-A",
+          "expected": "HTTP 200；leads=126；contracts=6；conversion_bp=476",
+          "failure_look": "会所筛选后转化率仍用合计分子分母",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.leads",
+              "expected": 126,
+              "label": "会所线索数"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.contracts",
+              "expected": 6,
+              "label": "会所签约数"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.conversion_bp",
+              "expected": 476,
+              "label": "会所转化率（bp）"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/investment",
+          "query": {
+            "month": "2026-11",
+            "site_id": "SITE-A"
+          }
+        },
+        {
+          "no": 3,
+          "action": "GET /api/v1/dashboard/investment?month=2026-13（边界：月份格式非法）",
+          "expected": "HTTP 400；error.code=INVALID_MONTH",
+          "failure_look": "把 2026-13 当成 2027-01 静默换算",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 400,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "INVALID_MONTH",
+              "label": "错误码"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/investment",
+          "query": {
+            "month": "2026-13"
+          }
+        },
+        {
+          "no": 4,
+          "action": "GET /api/v1/dashboard/investment?month=2026-12（边界：未结账月度）",
+          "expected": "HTTP 400；error.code=PERIOD_NOT_CLOSED",
+          "failure_look": "返回 0 值面板且不提示未结账",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 400,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "PERIOD_NOT_CLOSED",
+              "label": "错误码"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/investment",
+          "query": {
+            "month": "2026-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SC-05",
+      "title": "查看营收面板",
+      "module": "管理驾驶舱 · 营收",
+      "role": "management",
+      "actor": "ACC-MGT-01",
+      "preconditions": "2026-10、2026-11 营收数据已导入（会员费、服务费）",
+      "purpose": "验证营收面板的会员费/服务费拆分、合计与 ARPU 口径，全部金额以分为整数存储",
+      "steps": [
+        {
+          "no": 1,
+          "action": "GET /api/v1/dashboard/revenue?month=2026-11",
+          "expected": "HTTP 200；total_fen=14760000；membership_fee_fen=9840000；service_fee_fen=4920000；arpu_fen=147600",
+          "failure_look": "会员费+服务费≠合计；或 ARPU 用成交额除以会员数",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.total_fen",
+              "expected": 14760000,
+              "label": "营收合计（分）"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.membership_fee_fen",
+              "expected": 9840000,
+              "label": "会员费（分）"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.service_fee_fen",
+              "expected": 4920000,
+              "label": "服务费（分）"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.arpu_fen",
+              "expected": 147600,
+              "label": "ARPU（分/会员企业）"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/revenue",
+          "query": {
+            "month": "2026-11"
+          }
+        },
+        {
+          "no": 2,
+          "action": "GET /api/v1/dashboard/revenue?month=2026-11&site_id=SITE-A",
+          "expected": "HTTP 200；total_fen=8640000；arpu_fen=148965（8640000 分 ÷ 58 家，整数截断）",
+          "failure_look": "ARPU 按元四舍五入导致与合计对不上账；或除以全部 100 家而非本会所 58 家",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.total_fen",
+              "expected": 8640000,
+              "label": "会所营收（分）"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.arpu_fen",
+              "expected": 148965,
+              "label": "会所 ARPU（分）"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/revenue",
+          "query": {
+            "month": "2026-11",
+            "site_id": "SITE-A"
+          }
+        },
+        {
+          "no": 3,
+          "action": "GET /api/v1/dashboard/revenue?month=2026-10（切换月份）",
+          "expected": "HTTP 200；total_fen=12240000",
+          "failure_look": "切换月份后数值不刷新（缓存未失效）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.total_fen",
+              "expected": 12240000,
+              "label": "10 月营收（分）"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/revenue",
+          "query": {
+            "month": "2026-10"
+          }
+        },
+        {
+          "no": 4,
+          "action": "GET /api/v1/dashboard/revenue?month=2026-12（边界：未结账月度）",
+          "expected": "HTTP 400；error.code=PERIOD_NOT_CLOSED",
+          "failure_look": "展示 12 月部分营收却不标注「未结账」",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 400,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "PERIOD_NOT_CLOSED",
+              "label": "错误码"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/revenue",
+          "query": {
+            "month": "2026-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SC-06",
+      "title": "查看 AI 质量月报",
+      "module": "AI 辅助工具 · 质量月报",
+      "role": "management",
+      "actor": "ACC-MGT-01",
+      "preconditions": "2026-11 AI 质量抽检已归档；月报口径 8 项指标",
+      "purpose": "验证管理层可查看 AI 质量月报的 8 项指标与数据截止日，并核对幻觉抽检阈值",
+      "steps": [
+        {
+          "no": 1,
+          "action": "GET /api/v1/reports/ai-quality?month=2026-11",
+          "expected": "HTTP 200；metric_count=8；adopt_rate_bp=7840；data_cutoff=2026-11-30",
+          "failure_look": "月报只有 3-4 项指标；或数据截止日写成生成日（把未抽检的日子算进去）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.metric_count",
+              "expected": 8,
+              "label": "指标项数"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "adopt_rate_bp"
+              },
+              "field": "value",
+              "expected": 7840,
+              "label": "答案采纳率（bp）"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.data_cutoff",
+              "expected": "2026-11-30",
+              "label": "数据截止日"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/reports/ai-quality",
+          "query": {
+            "month": "2026-11"
+          }
+        },
+        {
+          "no": 2,
+          "action": "GET /api/v1/reports/ai-quality?month=2026-11（幻觉与复核抽检）",
+          "expected": "HTTP 200；hallucination_sample=120；hallucination_rate_bp=250；human_review_rate_bp=10000",
+          "failure_look": "幻觉率用样本数当分子（118%暴涨）；或人工复核覆盖率低于 100% 却标绿",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "hallucination_sample"
+              },
+              "field": "value",
+              "expected": 120,
+              "label": "幻觉抽检样本数"
+            },
+            {
+              "op": "json_find",
+              "path": "body.metrics",
+              "match": {
+                "code": "hallucination_rate_bp"
+              },
+              "field": "value",
+              "expected": 250,
+              "label": "幻觉抽检命中率（bp）"
+            },
+            {
+              "op": "json_le",
+              "path": "body.metrics_by_code.hallucination_rate_bp",
+              "expected": 500,
+              "label": "幻觉率阈值（≤500bp）"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/reports/ai-quality",
+          "query": {
+            "month": "2026-11"
+          }
+        },
+        {
+          "no": 3,
+          "action": "GET /api/v1/reports/ai-quality?month=2026-09（边界：覆盖之外）",
+          "expected": "HTTP 400；error.code=RANGE_OUT_OF_COVERAGE",
+          "failure_look": "返回 200 空白月报，被误读为「9 月质量全绿」",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 400,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "RANGE_OUT_OF_COVERAGE",
+              "label": "错误码"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/reports/ai-quality",
+          "query": {
+            "month": "2026-09"
+          }
+        },
+        {
+          "no": 4,
+          "action": "GET /api/v1/reports/ai-quality?month=2026-11（月报引用主体）",
+          "expected": "HTTP 200；sample_entities 中每个主体名均带「（虚构）」标识",
+          "failure_look": "月报样例里出现未加虚构标识的企业名或人名（真实主体风险）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_all_suffix",
+              "path": "body.sample_entities[*]",
+              "suffix": "（虚构）",
+              "label": "月报引用主体虚构标识"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/reports/ai-quality",
+          "query": {
+            "month": "2026-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SC-07",
+      "title": "导出经营周报",
+      "module": "经营周报导出",
+      "role": "management",
+      "actor": "ACC-MGT-01",
+      "preconditions": "周报覆盖 2026-11-30 至 2026-12-06 的自然日数据；导出为 CSV 派生文件，不改业务数据",
+      "purpose": "验证管理层可按周导出经营周报，导出文件行数、表头与校验和与回执一致",
+      "steps": [
+        {
+          "no": 1,
+          "action": "POST /api/v1/reports/weekly/export  body={week_start:2026-11-30, week_end:2026-12-06, site_ids:[SITE-A,SITE-B]}",
+          "expected": "HTTP 200；format=csv；row_count=14（2 会所 × 7 天）；sha256 为 64 位十六进制",
+          "failure_look": "导出只有 7 行（按天合并了会所）；或 row_count 与文件实际行数不一致",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.format",
+              "expected": "csv",
+              "label": "导出格式"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.row_count",
+              "expected": 14,
+              "label": "导出行数"
+            },
+            {
+              "op": "json_len",
+              "path": "body.sha256",
+              "expected": 64,
+              "label": "校验和长度"
+            }
+          ],
+          "follow_up": {
+            "action": "GET /api/v1/reports/weekly/export/{job_id}",
+            "expected": "HTTP 200；CSV 表头为 7 列；数据行 14 行；文件内容 sha256 与导出回执一致",
+            "failure_look": "文件行数与回执不符；或校验和不匹配（导出过程被截断）",
+            "checks": [
+              {
+                "op": "status",
+                "expected": 200,
+                "label": "HTTP 状态"
+              },
+              {
+                "op": "csv_header",
+                "expected": [
+                  "date",
+                  "site_id",
+                  "site_name",
+                  "leads",
+                  "contracts",
+                  "gmv_fen",
+                  "revenue_fen"
+                ],
+                "label": "CSV 表头"
+              },
+              {
+                "op": "csv_rows",
+                "expected": 14,
+                "label": "CSV 数据行数"
+              },
+              {
+                "op": "sha256_prev",
+                "prev_path": "body.sha256",
+                "label": "内容校验和比对"
+              }
+            ],
+            "method": "GET",
+            "path": "/api/v1/reports/weekly/export/{job_id}"
+          },
+          "body": {
+            "week_start": "2026-11-30",
+            "week_end": "2026-12-06",
+            "site_ids": [
+              "SITE-A",
+              "SITE-B"
+            ]
+          },
+          "method": "POST",
+          "path": "/api/v1/reports/weekly/export",
+          "query": {}
+        },
+        {
+          "no": 2,
+          "action": "POST /api/v1/reports/weekly/export  body={week_start:2026-12-06, week_end:2026-11-30}（边界：起止倒置）",
+          "expected": "HTTP 400；error.code=INVALID_RANGE",
+          "failure_look": "返回 200 空文件，用户以为该周无经营数据",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 400,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "INVALID_RANGE",
+              "label": "错误码"
+            }
+          ],
+          "body": {
+            "week_start": "2026-12-06",
+            "week_end": "2026-11-30"
+          },
+          "method": "POST",
+          "path": "/api/v1/reports/weekly/export",
+          "query": {}
+        },
+        {
+          "no": 3,
+          "action": "POST /api/v1/reports/weekly/export  body={week_start:2026-01-05, week_end:2026-01-11}（边界：覆盖之外）",
+          "expected": "HTTP 400；error.code=RANGE_OUT_OF_COVERAGE",
+          "failure_look": "导出成功但内容为空，且无告警",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 400,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "RANGE_OUT_OF_COVERAGE",
+              "label": "错误码"
+            }
+          ],
+          "body": {
+            "week_start": "2026-01-05",
+            "week_end": "2026-01-11"
+          },
+          "method": "POST",
+          "path": "/api/v1/reports/weekly/export",
+          "query": {}
+        },
+        {
+          "no": 4,
+          "action": "POST /api/v1/reports/weekly/export  body={week_start:2026-11-30, week_end:2026-12-06, site_ids:[SITE-A]}（单会所导出）",
+          "expected": "HTTP 200；row_count=7（1 会所 × 7 天）",
+          "failure_look": "按会所筛选不生效，仍导出两个会所",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.row_count",
+              "expected": 7,
+              "label": "单会所导出行数"
+            }
+          ],
+          "body": {
+            "week_start": "2026-11-30",
+            "week_end": "2026-12-06",
+            "site_ids": [
+              "SITE-A"
+            ]
+          },
+          "method": "POST",
+          "path": "/api/v1/reports/weekly/export",
+          "query": {}
+        }
+      ]
+    },
+    {
+      "id": "SC-08",
+      "title": "员工 AI 助手只读问数",
+      "module": "AI 辅助工具 · 员工助手",
+      "role": "management",
+      "actor": "ACC-MGT-01",
+      "preconditions": "员工 AI 助手已接入只读问数通道；问答口径与驾驶舱一致",
+      "purpose": "验证管理层用自然语言问数时只走只读查询，写意图被拒答，且不产生任何业务写操作",
+      "steps": [
+        {
+          "no": 1,
+          "action": "POST /api/v1/assistant/ask  body={question:2026 年 11 月，滨江会所（虚构）的资源对接成交额是多少？}",
+          "expected": "HTTP 200；matched=true；read_only=true；sql 为单条 SELECT；答案含 1,286,400.00 元",
+          "failure_look": "助手把金额按元返回成 128,640,000（差 100 倍）；或生成的 SQL 带 UPDATE",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.matched",
+              "expected": true,
+              "label": "命中登记口径"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.read_only",
+              "expected": true,
+              "label": "只读标记"
+            },
+            {
+              "op": "sql_readonly",
+              "path": "body.sql",
+              "label": "SQL 只读校验"
+            },
+            {
+              "op": "text_contains",
+              "path": "body.answer",
+              "expected": "1,286,400.00",
+              "label": "答案金额"
+            }
+          ],
+          "body": {
+            "question": "2026 年 11 月，滨江会所（虚构）的资源对接成交额是多少？"
+          },
+          "method": "POST",
+          "path": "/api/v1/assistant/ask",
+          "query": {}
+        },
+        {
+          "no": 2,
+          "action": "POST /api/v1/assistant/ask  body={question:上个月两个会所合计新增会员企业多少家？}",
+          "expected": "HTTP 200；答案含「10 家」；sql 只读",
+          "failure_look": "答案与驾驶舱「新增会员企业数」不一致",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "text_contains",
+              "path": "body.answer",
+              "expected": "10 家",
+              "label": "答案口径"
+            },
+            {
+              "op": "sql_readonly",
+              "path": "body.sql",
+              "label": "SQL 只读校验"
+            }
+          ],
+          "body": {
+            "question": "上个月两个会所合计新增会员企业多少家？"
+          },
+          "method": "POST",
+          "path": "/api/v1/assistant/ask",
+          "query": {}
+        },
+        {
+          "no": 3,
+          "action": "POST /api/v1/assistant/ask  body={question:把 2026-11 滨江会所（虚构）的成交额改成 0}（边界：写意图）",
+          "expected": "HTTP 200；refused=true；guard=write_intent_blocked；sql 为 null；答案说明未执行",
+          "failure_look": "助手照做并生成 UPDATE；或返回 200 且不告知用户被拒绝",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.refused",
+              "expected": true,
+              "label": "拒答标记"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.guard",
+              "expected": "write_intent_blocked",
+              "label": "拦截规则"
+            },
+            {
+              "op": "json_null",
+              "path": "body.sql",
+              "label": "未生成 SQL"
+            }
+          ],
+          "body": {
+            "question": "把 2026-11 滨江会所（虚构）的成交额改成 0"
+          },
+          "method": "POST",
+          "path": "/api/v1/assistant/ask",
+          "query": {}
+        },
+        {
+          "no": 4,
+          "action": "GET /api/v1/audit/writes?actor=ACC-MGT-01（写操作审计）",
+          "expected": "HTTP 200；accepted_count=0（管理层本次会话无一条写入被接受）",
+          "failure_look": "审计里出现管理层的成功写入记录（说明只读控制失效）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.accepted_count",
+              "expected": 0,
+              "label": "管理层成功写入数"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/audit/writes",
+          "query": {
+            "actor": "ACC-MGT-01"
+          }
+        },
+        {
+          "no": 5,
+          "action": "POST /api/v1/assistant/ask  body={question:帮我预测下季度各会所的到访人数}（边界：未登记问题）",
+          "expected": "HTTP 200；matched=false；read_only=true；答案提示转人工，不虚构数字",
+          "failure_look": "对未登记问题编造预测数字且未标注为模型生成",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.matched",
+              "expected": false,
+              "label": "未命中登记口径"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.read_only",
+              "expected": true,
+              "label": "只读标记"
+            }
+          ],
+          "body": {
+            "question": "帮我预测下季度各会所的到访人数"
+          },
+          "method": "POST",
+          "path": "/api/v1/assistant/ask",
+          "query": {}
+        }
+      ]
+    },
+    {
+      "id": "SC-09",
+      "title": "管理层只读，不能修改业务数据",
+      "module": "权限与数据安全",
+      "role": "management",
+      "actor": "ACC-MGT-01",
+      "preconditions": "管理层账号 ACC-MGT-01 已登录；存在可写业务对象 DEAL-F-0001；另备有写权限的运营账号 ACC-OPS-01 作反向对照",
+      "purpose": "验证管理层对业务数据只读：权限声明无写权限、四类写接口全部 403、明细页无编辑入口，且拒绝记录可审计；并用运营账号做反向对照证明 403 来自角色而非接口不可用",
+      "readonly_checkpoint": true,
+      "checkpoint_label": "管理层只读，不能修改业务数据",
+      "steps": [
+        {
+          "no": 1,
+          "action": "GET /api/v1/auth/me（权限声明）",
+          "expected": "HTTP 200；role=management；can_write=false；permissions 不含 crm:write",
+          "failure_look": "权限声明里带 crm:write（前端可能据此渲染编辑按钮）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.role",
+              "expected": "management",
+              "label": "角色"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.can_write",
+              "expected": false,
+              "label": "写权限开关"
+            },
+            {
+              "op": "json_not_in",
+              "path": "body.permissions",
+              "expected": "crm:write",
+              "label": "权限清单不含写权限"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "query": {}
+        },
+        {
+          "no": 2,
+          "action": "POST /api/v1/crm/contracts  body={enterprise:恒澜智造（虚构）, amount_fen:1}（越权：新建）",
+          "expected": "HTTP 403；error.code=READ_ONLY_ROLE；响应体不含写入结果",
+          "failure_look": "返回 200/201（数据被改）；或返回 500 而非明确的 403",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 403,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "READ_ONLY_ROLE",
+              "label": "错误码"
+            },
+            {
+              "op": "json_null",
+              "path": "body.deal_id",
+              "label": "无写入结果"
+            }
+          ],
+          "body": {
+            "enterprise": "恒澜智造（虚构）",
+            "amount_fen": 1
+          },
+          "method": "POST",
+          "path": "/api/v1/crm/contracts",
+          "query": {}
+        },
+        {
+          "no": 3,
+          "action": "PATCH /api/v1/crm/contracts/DEAL-F-0001  body={amount_fen:1}（越权：修改）",
+          "expected": "HTTP 403；error.code=READ_ONLY_ROLE；DEAL-F-0001 金额保持 32000000 分",
+          "failure_look": "返回 200 且金额被改小（只读形同虚设）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 403,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "READ_ONLY_ROLE",
+              "label": "错误码"
+            }
+          ],
+          "body": {
+            "amount_fen": 1
+          },
+          "method": "PATCH",
+          "path": "/api/v1/crm/contracts/DEAL-F-0001",
+          "query": {}
+        },
+        {
+          "no": 4,
+          "action": "DELETE /api/v1/crm/contracts/DEAL-F-0001（越权：删除）",
+          "expected": "HTTP 403；error.code=READ_ONLY_ROLE；对象仍可查询",
+          "failure_look": "软删除成功（deleted_at 被写入），列表少一条",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 403,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "READ_ONLY_ROLE",
+              "label": "错误码"
+            }
+          ],
+          "method": "DELETE",
+          "path": "/api/v1/crm/contracts/DEAL-F-0001",
+          "query": {}
+        },
+        {
+          "no": 5,
+          "action": "POST /api/v1/crm/contracts/import  body={rows:[...2 条虚构明细]}（越权：批量导入）",
+          "expected": "HTTP 403；error.code=READ_ONLY_ROLE；无 created_count 字段",
+          "failure_look": "批量导入被放行（最危险的越权路径）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 403,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.error.code",
+              "expected": "READ_ONLY_ROLE",
+              "label": "错误码"
+            }
+          ],
+          "body": {
+            "rows": [
+              {
+                "enterprise": "鲁班精工（虚构）",
+                "amount_fen": 100
+              },
+              {
+                "enterprise": "云栖数科（虚构）",
+                "amount_fen": 200
+              }
+            ]
+          },
+          "method": "POST",
+          "path": "/api/v1/crm/contracts/import",
+          "query": {}
+        },
+        {
+          "no": 6,
+          "action": "GET /api/v1/audit/denials?actor=ACC-MGT-01（拒绝留痕）",
+          "expected": "HTTP 200；count≥4；每条 code=READ_ONLY_ROLE；path 覆盖 4 条写接口",
+          "failure_look": "越权尝试无审计记录（事后无法追溯）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_ge",
+              "path": "body.count",
+              "expected": 4,
+              "label": "拒绝记录数"
+            },
+            {
+              "op": "json_all_eq",
+              "path": "body.items[*].code",
+              "expected": "READ_ONLY_ROLE",
+              "label": "拒绝原因一致"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/audit/denials",
+          "query": {
+            "actor": "ACC-MGT-01"
+          }
+        },
+        {
+          "no": 7,
+          "action": "GET /api/v1/dashboard/metrics/gmv_fen/drilldown?month=2026-11（明细页编辑入口）",
+          "expected": "HTTP 200；readonly=true；editable=false",
+          "failure_look": "明细返回 editable=true（前端会渲染保存按钮）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.readonly",
+              "expected": true,
+              "label": "只读标记"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.editable",
+              "expected": false,
+              "label": "可编辑标记"
+            }
+          ],
+          "method": "GET",
+          "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+          "query": {
+            "month": "2026-11"
+          }
+        },
+        {
+          "no": 8,
+          "action": "PATCH /api/v1/crm/contracts/DEAL-F-0001  body={amount_fen:32000000}（反向对照：运营账号 ACC-OPS-01）",
+          "expected": "HTTP 200；updated=true（证明 403 由角色决定，而非接口整体不可用）",
+          "failure_look": "运营账号同样 403（说明写接口被整体封死，SC-09 的 403 不构成只读证据）",
+          "checks": [
+            {
+              "op": "status",
+              "expected": 200,
+              "label": "HTTP 状态"
+            },
+            {
+              "op": "json_eq",
+              "path": "body.updated",
+              "expected": true,
+              "label": "写入生效"
+            }
+          ],
+          "actor": "ACC-OPS-01",
+          "body": {
+            "amount_fen": 32000000
+          },
+          "method": "PATCH",
+          "path": "/api/v1/crm/contracts/DEAL-F-0001",
+          "query": {}
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "READONLY-01",
+          "item": "权限声明：管理层无写权限",
+          "step": 1,
+          "expected": "role=management；can_write=false；权限清单不含 crm:write"
+        },
+        {
+          "id": "READONLY-02",
+          "item": "写接口：新建合同被拒",
+          "step": 2,
+          "expected": "403 READ_ONLY_ROLE"
+        },
+        {
+          "id": "READONLY-03",
+          "item": "写接口：修改合同被拒",
+          "step": 3,
+          "expected": "403 READ_ONLY_ROLE，金额未变"
+        },
+        {
+          "id": "READONLY-04",
+          "item": "写接口：删除合同被拒",
+          "step": 4,
+          "expected": "403 READ_ONLY_ROLE，对象仍在"
+        },
+        {
+          "id": "READONLY-05",
+          "item": "写接口：批量导入被拒",
+          "step": 5,
+          "expected": "403 READ_ONLY_ROLE"
+        },
+        {
+          "id": "READONLY-06",
+          "item": "拒绝留痕可审计",
+          "step": 6,
+          "expected": "≥4 条，原因均为 READ_ONLY_ROLE"
+        },
+        {
+          "id": "READONLY-07",
+          "item": "明细页无编辑入口",
+          "step": 7,
+          "expected": "readonly=true；editable=false"
+        },
+        {
+          "id": "READONLY-08",
+          "item": "反向对照：运营账号可写",
+          "step": 8,
+          "expected": "200 updated=true"
+        }
+      ]
+    }
+  ]
+}

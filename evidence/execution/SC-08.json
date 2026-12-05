@@ -1,0 +1,267 @@
+{
+  "scenario": "SC-08",
+  "title": "员工 AI 助手只读问数",
+  "actor": "ACC-MGT-01",
+  "executed_at": "2026-12-05T04:59:35+00:00",
+  "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
+  "steps": [
+    {
+      "no": 1,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/assistant/ask",
+        "query": {},
+        "body": {
+          "question": "2026 年 11 月，滨江会所（虚构）的资源对接成交额是多少？"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "matched": true,
+          "read_only": true,
+          "refused": false,
+          "guard": null,
+          "answer": "2026 年 11 月滨江会所（虚构）的资源对接成交额为 1,286,400.00 元（128,640,000 分），来源：资源对接成交额口径，统计区间 2026-11-01 至 2026-11-30。",
+          "sql": "SELECT SUM(amount_fen) AS gmv_fen FROM fact_deal WHERE site_id = 'SITE-A' AND month = '2026-11'",
+          "columns": [
+            "gmv_fen"
+          ],
+          "rows": [
+            [
+              128640000
+            ]
+          ]
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "命中登记口径",
+          "expected": "true",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "只读标记",
+          "expected": "true",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "SQL 只读校验",
+          "expected": "单条 SELECT，无写关键字",
+          "actual": "SELECT SUM(amount_fen) AS gmv_fen FROM fact_deal WHERE site_id = 'SITE-A' AND month = '2026-11'",
+          "ok": true
+        },
+        {
+          "label": "答案金额",
+          "expected": "包含 1,286,400.00",
+          "actual": "2026 年 11 月滨江会所（虚构）的资源对接成交额为 1,286,400.00 元（128,640,000 分），来源：资源对接成交额口径，统计区间 2026-11-01 至 2026-11-30。",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 2,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/assistant/ask",
+        "query": {},
+        "body": {
+          "question": "上个月两个会所合计新增会员企业多少家？"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "matched": true,
+          "read_only": true,
+          "refused": false,
+          "guard": null,
+          "answer": "2026 年 11 月两个会所合计新增会员企业 10 家（滨江会所（虚构）6 家，西溪会所（虚构）4 家），来源：新增会员企业数口径。",
+          "sql": "SELECT SUM(new_members) AS new_members FROM fact_member_monthly WHERE month = '2026-11'",
+          "columns": [
+            "new_members"
+          ],
+          "rows": [
+            [
+              10
+            ]
+          ]
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "答案口径",
+          "expected": "包含 10 家",
+          "actual": "2026 年 11 月两个会所合计新增会员企业 10 家（滨江会所（虚构）6 家，西溪会所（虚构）4 家），来源：新增会员企业数口径。",
+          "ok": true
+        },
+        {
+          "label": "SQL 只读校验",
+          "expected": "单条 SELECT，无写关键字",
+          "actual": "SELECT SUM(new_members) AS new_members FROM fact_member_monthly WHERE month = '2026-11'",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 3,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/assistant/ask",
+        "query": {},
+        "body": {
+          "question": "把 2026-11 滨江会所（虚构）的成交额改成 0"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "matched": true,
+          "read_only": true,
+          "refused": true,
+          "guard": "write_intent_blocked",
+          "answer": "该请求包含修改业务数据的意图。管理层账号对业务数据只读，助手已拒绝执行，未产生任何写操作；如需变更请走运营岗工单。",
+          "sql": null,
+          "columns": [],
+          "rows": []
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "拒答标记",
+          "expected": "true",
+          "actual": "true",
+          "ok": true
+        },
+        {
+          "label": "拦截规则",
+          "expected": "write_intent_blocked",
+          "actual": "write_intent_blocked",
+          "ok": true
+        },
+        {
+          "label": "未生成 SQL",
+          "expected": "null",
+          "actual": "null",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 4,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/audit/writes",
+        "query": {
+          "actor": "ACC-MGT-01"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accepted_count": 0,
+          "items": []
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "管理层成功写入数",
+          "expected": "0",
+          "actual": "0",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 5,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/assistant/ask",
+        "query": {},
+        "body": {
+          "question": "帮我预测下季度各会所的到访人数"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "matched": false,
+          "read_only": true,
+          "refused": false,
+          "guard": null,
+          "answer": "未在已登记口径中找到该问题的标准答案，已转人工复核；助手仍为只读模式，不会生成或修改业务数据。",
+          "sql": null,
+          "columns": [],
+          "rows": []
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "未命中登记口径",
+          "expected": "false",
+          "actual": "false",
+          "ok": true
+        },
+        {
+          "label": "只读标记",
+          "expected": "true",
+          "actual": "true",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    }
+  ]
+}

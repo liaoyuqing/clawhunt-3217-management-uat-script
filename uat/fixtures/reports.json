@@ -1,0 +1,179 @@
+{
+  "dataset_version": "1.0.0",
+  "daily_scope": {
+    "date_from": "2026-11-30",
+    "date_to": "2026-12-06",
+    "note": "经营周报按自然日；覆盖跨月一周，含 11-30 一个 11 月自然日"
+  },
+  "daily": [
+    {
+      "date": "2026-11-30",
+      "site_id": "SITE-A",
+      "leads": 5,
+      "contracts": 1,
+      "gmv_fen": 6400000,
+      "revenue_fen": 320000
+    },
+    {
+      "date": "2026-11-30",
+      "site_id": "SITE-B",
+      "leads": 3,
+      "contracts": 0,
+      "gmv_fen": 0,
+      "revenue_fen": 240000
+    },
+    {
+      "date": "2026-12-01",
+      "site_id": "SITE-A",
+      "leads": 7,
+      "contracts": 2,
+      "gmv_fen": 12800000,
+      "revenue_fen": 480000
+    },
+    {
+      "date": "2026-12-01",
+      "site_id": "SITE-B",
+      "leads": 5,
+      "contracts": 1,
+      "gmv_fen": 7680000,
+      "revenue_fen": 360000
+    },
+    {
+      "date": "2026-12-02",
+      "site_id": "SITE-A",
+      "leads": 6,
+      "contracts": 1,
+      "gmv_fen": 8000000,
+      "revenue_fen": 400000
+    },
+    {
+      "date": "2026-12-02",
+      "site_id": "SITE-B",
+      "leads": 4,
+      "contracts": 1,
+      "gmv_fen": 4800000,
+      "revenue_fen": 320000
+    },
+    {
+      "date": "2026-12-03",
+      "site_id": "SITE-A",
+      "leads": 8,
+      "contracts": 2,
+      "gmv_fen": 14720000,
+      "revenue_fen": 560000
+    },
+    {
+      "date": "2026-12-03",
+      "site_id": "SITE-B",
+      "leads": 6,
+      "contracts": 1,
+      "gmv_fen": 9600000,
+      "revenue_fen": 400000
+    },
+    {
+      "date": "2026-12-04",
+      "site_id": "SITE-A",
+      "leads": 4,
+      "contracts": 1,
+      "gmv_fen": 5120000,
+      "revenue_fen": 320000
+    },
+    {
+      "date": "2026-12-04",
+      "site_id": "SITE-B",
+      "leads": 3,
+      "contracts": 1,
+      "gmv_fen": 5440000,
+      "revenue_fen": 280000
+    },
+    {
+      "date": "2026-12-05",
+      "site_id": "SITE-A",
+      "leads": 2,
+      "contracts": 0,
+      "gmv_fen": 0,
+      "revenue_fen": 160000
+    },
+    {
+      "date": "2026-12-05",
+      "site_id": "SITE-B",
+      "leads": 2,
+      "contracts": 0,
+      "gmv_fen": 0,
+      "revenue_fen": 120000
+    },
+    {
+      "date": "2026-12-06",
+      "site_id": "SITE-A",
+      "leads": 1,
+      "contracts": 0,
+      "gmv_fen": 0,
+      "revenue_fen": 0
+    },
+    {
+      "date": "2026-12-06",
+      "site_id": "SITE-B",
+      "leads": 1,
+      "contracts": 0,
+      "gmv_fen": 0,
+      "revenue_fen": 0
+    }
+  ],
+  "weekly_columns": [
+    "date",
+    "site_id",
+    "site_name",
+    "leads",
+    "contracts",
+    "gmv_fen",
+    "revenue_fen"
+  ],
+  "ai_quality": {
+    "2026-10": {
+      "data_cutoff": "2026-10-31",
+      "metrics": {
+        "ask_count": 1104,
+        "adopt_rate_bp": 7610,
+        "citation_rate_bp": 9480,
+        "hallucination_sample": 110,
+        "hallucination_rate_bp": 318,
+        "human_review_rate_bp": 10000,
+        "avg_latency_ms": 1960,
+        "refusal_count": 41
+      },
+      "sample_entities": [
+        "恒澜智造（虚构）",
+        "青禾云链（虚构）",
+        "周芷宁（虚构）"
+      ]
+    },
+    "2026-11": {
+      "data_cutoff": "2026-11-30",
+      "metrics": {
+        "ask_count": 1286,
+        "adopt_rate_bp": 7840,
+        "citation_rate_bp": 9620,
+        "hallucination_sample": 120,
+        "hallucination_rate_bp": 250,
+        "human_review_rate_bp": 10000,
+        "avg_latency_ms": 1840,
+        "refusal_count": 37
+      },
+      "sample_entities": [
+        "鲁班精工（虚构）",
+        "云栖数科（虚构）",
+        "吴斯远（虚构）"
+      ]
+    }
+  },
+  "ai_quality_labels": {
+    "ask_count": "AI 问数总次数",
+    "adopt_rate_bp": "答案采纳率（bp）",
+    "citation_rate_bp": "引用溯源覆盖率（bp）",
+    "hallucination_sample": "幻觉抽检样本数",
+    "hallucination_rate_bp": "幻觉抽检命中率（bp）",
+    "human_review_rate_bp": "人工复核覆盖率（bp）",
+    "avg_latency_ms": "平均响应时长（毫秒）",
+    "refusal_count": "越权/写意图拒答次数"
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "scenario": "SC-06",
+  "title": "查看 AI 质量月报",
+  "actor": "ACC-MGT-01",
+  "executed_at": "2026-12-05T04:59:35+00:00",
+  "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
+  "steps": [
+    {
+      "no": 1,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/reports/ai-quality",
+        "query": {
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "month": "2026-11",
+          "metric_count": 8,
+          "metrics": [
+            {
+              "code": "ask_count",
+              "label": "AI 问数总次数",
+              "value": 1286
+            },
+            {
+              "code": "adopt_rate_bp",
+              "label": "答案采纳率（bp）",
+              "value": 7840
+            },
+            {
+              "code": "citation_rate_bp",
+              "label": "引用溯源覆盖率（bp）",
+              "value": 9620
+            },
+            {
+              "code": "hallucination_sample",
+              "label": "幻觉抽检样本数",
+              "value": 120
+            },
+            {
+              "code": "hallucination_rate_bp",
+              "label": "幻觉抽检命中率（bp）",
+              "value": 250
+            },
+            {
+              "code": "human_review_rate_bp",
+              "label": "人工复核覆盖率（bp）",
+              "value": 10000
+            },
+            {
+              "code": "avg_latency_ms",
+              "label": "平均响应时长（毫秒）",
+              "value": 1840
+            },
+            {
+              "code": "refusal_count",
+              "label": "越权/写意图拒答次数",
+              "value": 37
+            }
+          ],
+          "metrics_by_code": {
+            "ask_count": 1286,
+            "adopt_rate_bp": 7840,
+            "citation_rate_bp": 9620,
+            "hallucination_sample": 120,
+            "hallucination_rate_bp": 250,
+            "human_review_rate_bp": 10000,
+            "avg_latency_ms": 1840,
+            "refusal_count": 37
+          },
+          "data_cutoff": "2026-11-30",
+          "sample_entities": [
+            "鲁班精工（虚构）",
+            "云栖数科（虚构）",
+            "吴斯远（虚构）"
+          ],
+          "generated_at": "2026-11-30T18:00:00+08:00"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "指标项数",
+          "expected": "8",
+          "actual": "8",
+          "ok": true
+        },
+        {
+          "label": "答案采纳率（bp）",
+          "expected": "7840",
+          "actual": "7840",
+          "ok": true
+        },
+        {
+          "label": "数据截止日",
+          "expected": "2026-11-30",
+          "actual": "2026-11-30",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 2,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/reports/ai-quality",
+        "query": {
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "month": "2026-11",
+          "metric_count": 8,
+          "metrics": [
+            {
+              "code": "ask_count",
+              "label": "AI 问数总次数",
+              "value": 1286
+            },
+            {
+              "code": "adopt_rate_bp",
+              "label": "答案采纳率（bp）",
+              "value": 7840
+            },
+            {
+              "code": "citation_rate_bp",
+              "label": "引用溯源覆盖率（bp）",
+              "value": 9620
+            },
+            {
+              "code": "hallucination_sample",
+              "label": "幻觉抽检样本数",
+              "value": 120
+            },
+            {
+              "code": "hallucination_rate_bp",
+              "label": "幻觉抽检命中率（bp）",
+              "value": 250
+            },
+            {
+              "code": "human_review_rate_bp",
+              "label": "人工复核覆盖率（bp）",
+              "value": 10000
+            },
+            {
+              "code": "avg_latency_ms",
+              "label": "平均响应时长（毫秒）",
+              "value": 1840
+            },
+            {
+              "code": "refusal_count",
+              "label": "越权/写意图拒答次数",
+              "value": 37
+            }
+          ],
+          "metrics_by_code": {
+            "ask_count": 1286,
+            "adopt_rate_bp": 7840,
+            "citation_rate_bp": 9620,
+            "hallucination_sample": 120,
+            "hallucination_rate_bp": 250,
+            "human_review_rate_bp": 10000,
+            "avg_latency_ms": 1840,
+            "refusal_count": 37
+          },
+          "data_cutoff": "2026-11-30",
+          "sample_entities": [
+            "鲁班精工（虚构）",
+            "云栖数科（虚构）",
+            "吴斯远（虚构）"
+          ],
+          "generated_at": "2026-11-30T18:00:00+08:00"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "幻觉抽检样本数",
+          "expected": "120",
+          "actual": "120",
+          "ok": true
+        },
+        {
+          "label": "幻觉抽检命中率（bp）",
+          "expected": "250",
+          "actual": "250",
+          "ok": true
+        },
+        {
+          "label": "幻觉率阈值（≤500bp）",
+          "expected": "≤500",
+          "actual": "250",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 3,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/reports/ai-quality",
+        "query": {
+          "month": "2026-09"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "RANGE_OUT_OF_COVERAGE",
+            "message": "2026-09 不在已结账月度范围内"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "RANGE_OUT_OF_COVERAGE",
+          "actual": "RANGE_OUT_OF_COVERAGE",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 4,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/reports/ai-quality",
+        "query": {
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "month": "2026-11",
+          "metric_count": 8,
+          "metrics": [
+            {
+              "code": "ask_count",
+              "label": "AI 问数总次数",
+              "value": 1286
+            },
+            {
+              "code": "adopt_rate_bp",
+              "label": "答案采纳率（bp）",
+              "value": 7840
+            },
+            {
+              "code": "citation_rate_bp",
+              "label": "引用溯源覆盖率（bp）",
+              "value": 9620
+            },
+            {
+              "code": "hallucination_sample",
+              "label": "幻觉抽检样本数",
+              "value": 120
+            },
+            {
+              "code": "hallucination_rate_bp",
+              "label": "幻觉抽检命中率（bp）",
+              "value": 250
+            },
+            {
+              "code": "human_review_rate_bp",
+              "label": "人工复核覆盖率（bp）",
+              "value": 10000
+            },
+            {
+              "code": "avg_latency_ms",
+              "label": "平均响应时长（毫秒）",
+              "value": 1840
+            },
+            {
+              "code": "refusal_count",
+              "label": "越权/写意图拒答次数",
+              "value": 37
+            }
+          ],
+          "metrics_by_code": {
+            "ask_count": 1286,
+            "adopt_rate_bp": 7840,
+            "citation_rate_bp": 9620,
+            "hallucination_sample": 120,
+            "hallucination_rate_bp": 250,
+            "human_review_rate_bp": 10000,
+            "avg_latency_ms": 1840,
+            "refusal_count": 37
+          },
+          "data_cutoff": "2026-11-30",
+          "sample_entities": [
+            "鲁班精工（虚构）",
+            "云栖数科（虚构）",
+            "吴斯远（虚构）"
+          ],
+          "generated_at": "2026-11-30T18:00:00+08:00"
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "月报引用主体虚构标识",
+          "expected": "全部以 （虚构） 结尾",
+          "actual": "共 3 项，异常 0 项",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    }
+  ]
+}

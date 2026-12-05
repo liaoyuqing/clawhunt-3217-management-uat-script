@@ -1,0 +1,136 @@
+{
+  "suite": "管理层岗位 UAT · 虚构测试数据集",
+  "dataset_version": "1.0.0",
+  "notice": "本文件中的企业、人名、会所与账号全部为虚构数据，名称统一带「（虚构）」标识，不指向任何真实主体。",
+  "sites": [
+    {
+      "site_id": "SITE-A",
+      "name": "滨江会所（虚构）",
+      "city": "示例市（虚构）",
+      "opened": "2024-03-01"
+    },
+    {
+      "site_id": "SITE-B",
+      "name": "西溪会所（虚构）",
+      "city": "示例市（虚构）",
+      "opened": "2025-01-15"
+    }
+  ],
+  "enterprises": [
+    {
+      "ent_id": "ENT-F-0001",
+      "name": "恒澜智造（虚构）",
+      "industry": "智能制造",
+      "tier": "金卡会员",
+      "site_id": "SITE-A",
+      "joined": "2024-04-12"
+    },
+    {
+      "ent_id": "ENT-F-0002",
+      "name": "青禾云链（虚构）",
+      "industry": "供应链服务",
+      "tier": "金卡会员",
+      "site_id": "SITE-B",
+      "joined": "2025-02-08"
+    },
+    {
+      "ent_id": "ENT-F-0003",
+      "name": "曜石医疗器械（虚构）",
+      "industry": "医疗器械",
+      "tier": "银卡会员",
+      "site_id": "SITE-A",
+      "joined": "2024-09-23"
+    },
+    {
+      "ent_id": "ENT-F-0004",
+      "name": "拾光文创（虚构）",
+      "industry": "文化创意",
+      "tier": "银卡会员",
+      "site_id": "SITE-B",
+      "joined": "2025-03-19"
+    },
+    {
+      "ent_id": "ENT-F-0005",
+      "name": "鲁班精工（虚构）",
+      "industry": "精密制造",
+      "tier": "金卡会员",
+      "site_id": "SITE-A",
+      "joined": "2024-06-05"
+    },
+    {
+      "ent_id": "ENT-F-0006",
+      "name": "云栖数科（虚构）",
+      "industry": "软件服务",
+      "tier": "银卡会员",
+      "site_id": "SITE-B",
+      "joined": "2025-05-27"
+    }
+  ],
+  "people": [
+    {
+      "person_id": "PER-F-0001",
+      "name": "陆承宇（虚构）",
+      "post": "集团总经理",
+      "org": "滨江会所（虚构）",
+      "kind": "管理层"
+    },
+    {
+      "person_id": "PER-F-0002",
+      "name": "韩思彤（虚构）",
+      "post": "运营总监",
+      "org": "西溪会所（虚构）",
+      "kind": "管理层"
+    },
+    {
+      "person_id": "PER-F-0003",
+      "name": "周芷宁（虚构）",
+      "post": "招商经理",
+      "org": "滨江会所（虚构）",
+      "kind": "业务员"
+    },
+    {
+      "person_id": "PER-F-0004",
+      "name": "吴斯远（虚构）",
+      "post": "会员服务主管",
+      "org": "西溪会所（虚构）",
+      "kind": "业务员"
+    },
+    {
+      "person_id": "PER-F-0005",
+      "name": "郑清和（虚构）",
+      "post": "数据分析师",
+      "org": "集团运营中心（虚构）",
+      "kind": "运营"
+    }
+  ],
+  "accounts": [
+    {
+      "actor_id": "ACC-MGT-01",
+      "person": "陆承宇（虚构）",
+      "role": "management",
+      "post": "集团总经理",
+      "note": "管理层主测账号"
+    },
+    {
+      "actor_id": "ACC-MGT-02",
+      "person": "韩思彤（虚构）",
+      "role": "management",
+      "post": "运营总监",
+      "note": "管理层辅测账号"
+    },
+    {
+      "actor_id": "ACC-OPS-01",
+      "person": "周芷宁（虚构）",
+      "role": "operator",
+      "post": "招商经理",
+      "note": "反向对照账号（有写权限）"
+    },
+    {
+      "actor_id": "ACC-OPS-02",
+      "person": "吴斯远（虚构）",
+      "role": "operator",
+      "post": "会员服务主管",
+      "note": "反向对照账号（有写权限）"
+    }
+  ]
+}

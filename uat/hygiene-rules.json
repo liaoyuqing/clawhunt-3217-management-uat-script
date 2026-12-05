@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "note": "交付卫生检测词表。本文件自身不参与扫描，避免检测词自我命中。",
+  "banned": [
+    {
+      "id": "platform_key",
+      "pattern": "cph_",
+      "why": "平台密钥前缀"
+    },
+    {
+      "id": "bearer_header",
+      "pattern": "Bearer ",
+      "why": "鉴权请求头"
+    },
+    {
+      "id": "loopback_host",
+      "pattern": "local\\x68ost",
+      "why": "本机回环主机名（拆分书写，避免词表自我命中）"
+    },
+    {
+      "id": "loopback_ip",
+      "pattern": "127\\.0\\.0\\.1",
+      "why": "本机回环地址"
+    },
+    {
+      "id": "any_host_ip",
+      "pattern": "0\\.0\\.0\\.0",
+      "why": "通配监听地址"
+    },
+    {
+      "id": "windows_abs_path",
+      "pattern": "[A-Za-z]:\\\\",
+      "why": "本机绝对路径"
+    },
+    {
+      "id": "git_sha40",
+      "pattern": "\\b[0-9a-f]{40}\\b",
+      "why": "40 位提交哈希"
+    },
+    {
+      "id": "todo_marker",
+      "pattern": "\\bTODO\\b|\\bFIXME\\b",
+      "why": "未完成标记"
+    },
+    {
+      "id": "dummy_xxx",
+      "pattern": "\\bx{3,}\\b",
+      "why": "占位串"
+    },
+    {
+      "id": "mobile_number",
+      "pattern": "\\b1[3-9]\\d{9}\\b",
+      "why": "疑似真实手机号"
+    },
+    {
+      "id": "id_card",
+      "pattern": "\\b\\d{17}[\\dXx]\\b",
+      "why": "疑似身份证号"
+    }
+  ],
+  "real_company_suffixes": [
+    "有限责任公司",
+    "股份有限公司",
+    "有限公司"
+  ]
+}

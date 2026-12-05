@@ -1,0 +1,229 @@
+{
+  "scenario": "SC-04",
+  "title": "查看招商面板",
+  "actor": "ACC-MGT-01",
+  "executed_at": "2026-12-05T04:59:35+00:00",
+  "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
+  "steps": [
+    {
+      "no": 1,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/investment",
+        "query": {
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "month": "2026-11",
+          "site_ids": [
+            "SITE-A",
+            "SITE-B"
+          ],
+          "leads": 214,
+          "visits": 56,
+          "contracts": 11,
+          "conversion_bp": 514,
+          "funnel": [
+            {
+              "stage": "商机线索",
+              "count": 214
+            },
+            {
+              "stage": "到访",
+              "count": 56
+            },
+            {
+              "stage": "签约",
+              "count": 11
+            }
+          ]
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "商机线索数",
+          "expected": "214",
+          "actual": "214",
+          "ok": true
+        },
+        {
+          "label": "到访数",
+          "expected": "56",
+          "actual": "56",
+          "ok": true
+        },
+        {
+          "label": "签约数",
+          "expected": "11",
+          "actual": "11",
+          "ok": true
+        },
+        {
+          "label": "商机转化率（bp）",
+          "expected": "514",
+          "actual": "514",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 2,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/investment",
+        "query": {
+          "month": "2026-11",
+          "site_id": "SITE-A"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "month": "2026-11",
+          "site_ids": [
+            "SITE-A"
+          ],
+          "leads": 126,
+          "visits": 34,
+          "contracts": 6,
+          "conversion_bp": 476,
+          "funnel": [
+            {
+              "stage": "商机线索",
+              "count": 126
+            },
+            {
+              "stage": "到访",
+              "count": 34
+            },
+            {
+              "stage": "签约",
+              "count": 6
+            }
+          ]
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "会所线索数",
+          "expected": "126",
+          "actual": "126",
+          "ok": true
+        },
+        {
+          "label": "会所签约数",
+          "expected": "6",
+          "actual": "6",
+          "ok": true
+        },
+        {
+          "label": "会所转化率（bp）",
+          "expected": "476",
+          "actual": "476",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 3,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/investment",
+        "query": {
+          "month": "2026-13"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_MONTH",
+            "message": "月份格式应为 YYYY-MM，实际收到 2026-13"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "INVALID_MONTH",
+          "actual": "INVALID_MONTH",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 4,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/investment",
+        "query": {
+          "month": "2026-12"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "PERIOD_NOT_CLOSED",
+            "message": "2026-12 尚未结账，暂不提供该月口径"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "PERIOD_NOT_CLOSED",
+          "actual": "PERIOD_NOT_CLOSED",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    }
+  ]
+}

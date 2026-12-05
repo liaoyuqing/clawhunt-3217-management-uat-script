@@ -1,0 +1,592 @@
+{
+  "scenario": "SC-03",
+  "title": "从指标下钻到明细",
+  "actor": "ACC-MGT-01",
+  "executed_at": "2026-12-05T04:59:35+00:00",
+  "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
+  "steps": [
+    {
+      "no": 1,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+        "query": {
+          "site_id": "SITE-A",
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "metric_code": "gmv_fen",
+          "month": "2026-11",
+          "columns": [
+            "deal_id",
+            "site_id",
+            "site_name",
+            "enterprise",
+            "category",
+            "amount_fen",
+            "signed_date",
+            "owner"
+          ],
+          "rows": [
+            {
+              "deal_id": "DEAL-F-0001",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "恒澜智造（虚构）",
+              "category": "智能制造采购对接",
+              "amount_fen": 32000000,
+              "signed_date": "2026-11-06",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0002",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "鲁班精工（虚构）",
+              "category": "精密加工外协",
+              "amount_fen": 28640000,
+              "signed_date": "2026-11-11",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0003",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "青禾云链（虚构）",
+              "category": "仓配一体化服务",
+              "amount_fen": 24000000,
+              "signed_date": "2026-11-17",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0004",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "云栖数科（虚构）",
+              "category": "数字化改造项目",
+              "amount_fen": 18000000,
+              "signed_date": "2026-11-21",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0005",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "曜石医疗器械（虚构）",
+              "category": "医用耗材集采",
+              "amount_fen": 16000000,
+              "signed_date": "2026-11-25",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0006",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "拾光文创（虚构）",
+              "category": "品牌联名策划",
+              "amount_fen": 10000000,
+              "signed_date": "2026-11-28",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            }
+          ],
+          "row_count": 6,
+          "total_fen": 128640000,
+          "readonly": true,
+          "editable": false
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "明细行数",
+          "expected": "6",
+          "actual": "6",
+          "ok": true
+        },
+        {
+          "label": "明细合计（分）",
+          "expected": "128640000",
+          "actual": "128640000",
+          "ok": true
+        },
+        {
+          "label": "明细逐行求和校验",
+          "expected": "合计=128640000",
+          "actual": "逐行求和=128640000",
+          "ok": true
+        },
+        {
+          "label": "只读标记",
+          "expected": "true",
+          "actual": "true",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 2,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+        "query": {
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "metric_code": "gmv_fen",
+          "month": "2026-11",
+          "columns": [
+            "deal_id",
+            "site_id",
+            "site_name",
+            "enterprise",
+            "category",
+            "amount_fen",
+            "signed_date",
+            "owner"
+          ],
+          "rows": [
+            {
+              "deal_id": "DEAL-F-0001",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "恒澜智造（虚构）",
+              "category": "智能制造采购对接",
+              "amount_fen": 32000000,
+              "signed_date": "2026-11-06",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0002",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "鲁班精工（虚构）",
+              "category": "精密加工外协",
+              "amount_fen": 28640000,
+              "signed_date": "2026-11-11",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0003",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "青禾云链（虚构）",
+              "category": "仓配一体化服务",
+              "amount_fen": 24000000,
+              "signed_date": "2026-11-17",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0004",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "云栖数科（虚构）",
+              "category": "数字化改造项目",
+              "amount_fen": 18000000,
+              "signed_date": "2026-11-21",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0005",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "曜石医疗器械（虚构）",
+              "category": "医用耗材集采",
+              "amount_fen": 16000000,
+              "signed_date": "2026-11-25",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0006",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "拾光文创（虚构）",
+              "category": "品牌联名策划",
+              "amount_fen": 10000000,
+              "signed_date": "2026-11-28",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0007",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "青禾云链（虚构）",
+              "category": "跨境物流对接",
+              "amount_fen": 30000000,
+              "signed_date": "2026-11-04",
+              "owner": "周芷宁（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0008",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "恒澜智造（虚构）",
+              "category": "产线设备更新",
+              "amount_fen": 24320000,
+              "signed_date": "2026-11-13",
+              "owner": "吴斯远（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0009",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "鲁班精工（虚构）",
+              "category": "模具联合开发",
+              "amount_fen": 18000000,
+              "signed_date": "2026-11-19",
+              "owner": "周芷宁（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0010",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "云栖数科（虚构）",
+              "category": "数据中台实施",
+              "amount_fen": 14000000,
+              "signed_date": "2026-11-24",
+              "owner": "吴斯远（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0011",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "拾光文创（虚构）",
+              "category": "会务活动承办",
+              "amount_fen": 10000000,
+              "signed_date": "2026-11-27",
+              "owner": "周芷宁（虚构）",
+              "site_name": "西溪会所（虚构）"
+            }
+          ],
+          "row_count": 11,
+          "total_fen": 224960000,
+          "readonly": true,
+          "editable": false
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "明细行数",
+          "expected": "11",
+          "actual": "11",
+          "ok": true
+        },
+        {
+          "label": "明细合计（分）",
+          "expected": "224960000",
+          "actual": "224960000",
+          "ok": true
+        },
+        {
+          "label": "明细逐行求和校验",
+          "expected": "合计=224960000",
+          "actual": "逐行求和=224960000",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 3,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics/leads/drilldown",
+        "query": {
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "METRIC_NOT_DRILLABLE",
+            "message": "指标 leads 不支持下钻到明细"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "422",
+          "actual": "422",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "METRIC_NOT_DRILLABLE",
+          "actual": "METRIC_NOT_DRILLABLE",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 4,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+        "query": {
+          "month": "2026-11"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "metric_code": "gmv_fen",
+          "month": "2026-11",
+          "columns": [
+            "deal_id",
+            "site_id",
+            "site_name",
+            "enterprise",
+            "category",
+            "amount_fen",
+            "signed_date",
+            "owner"
+          ],
+          "rows": [
+            {
+              "deal_id": "DEAL-F-0001",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "恒澜智造（虚构）",
+              "category": "智能制造采购对接",
+              "amount_fen": 32000000,
+              "signed_date": "2026-11-06",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0002",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "鲁班精工（虚构）",
+              "category": "精密加工外协",
+              "amount_fen": 28640000,
+              "signed_date": "2026-11-11",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0003",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "青禾云链（虚构）",
+              "category": "仓配一体化服务",
+              "amount_fen": 24000000,
+              "signed_date": "2026-11-17",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0004",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "云栖数科（虚构）",
+              "category": "数字化改造项目",
+              "amount_fen": 18000000,
+              "signed_date": "2026-11-21",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0005",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "曜石医疗器械（虚构）",
+              "category": "医用耗材集采",
+              "amount_fen": 16000000,
+              "signed_date": "2026-11-25",
+              "owner": "周芷宁（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0006",
+              "site_id": "SITE-A",
+              "month": "2026-11",
+              "enterprise": "拾光文创（虚构）",
+              "category": "品牌联名策划",
+              "amount_fen": 10000000,
+              "signed_date": "2026-11-28",
+              "owner": "吴斯远（虚构）",
+              "site_name": "滨江会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0007",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "青禾云链（虚构）",
+              "category": "跨境物流对接",
+              "amount_fen": 30000000,
+              "signed_date": "2026-11-04",
+              "owner": "周芷宁（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0008",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "恒澜智造（虚构）",
+              "category": "产线设备更新",
+              "amount_fen": 24320000,
+              "signed_date": "2026-11-13",
+              "owner": "吴斯远（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0009",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "鲁班精工（虚构）",
+              "category": "模具联合开发",
+              "amount_fen": 18000000,
+              "signed_date": "2026-11-19",
+              "owner": "周芷宁（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0010",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "云栖数科（虚构）",
+              "category": "数据中台实施",
+              "amount_fen": 14000000,
+              "signed_date": "2026-11-24",
+              "owner": "吴斯远（虚构）",
+              "site_name": "西溪会所（虚构）"
+            },
+            {
+              "deal_id": "DEAL-F-0011",
+              "site_id": "SITE-B",
+              "month": "2026-11",
+              "enterprise": "拾光文创（虚构）",
+              "category": "会务活动承办",
+              "amount_fen": 10000000,
+              "signed_date": "2026-11-27",
+              "owner": "周芷宁（虚构）",
+              "site_name": "西溪会所（虚构）"
+            }
+          ],
+          "row_count": 11,
+          "total_fen": 224960000,
+          "readonly": true,
+          "editable": false
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "200",
+          "actual": "200",
+          "ok": true
+        },
+        {
+          "label": "明细列",
+          "expected": "[\"deal_id\", \"enterprise\", \"amount_fen\", \"signed_date\", \"owner\"]",
+          "actual": "[\"deal_id\", \"site_id\", \"site_name\", \"enterprise\", \"category\", \"amount_fen\", \"signed_date\", \"owner\"]",
+          "ok": true
+        },
+        {
+          "label": "企业名虚构标识",
+          "expected": "全部以 （虚构） 结尾",
+          "actual": "共 11 项，异常 0 项",
+          "ok": true
+        },
+        {
+          "label": "业务员名虚构标识",
+          "expected": "全部以 （虚构） 结尾",
+          "actual": "共 11 项，异常 0 项",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    },
+    {
+      "no": 5,
+      "actor": "ACC-MGT-01",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/dashboard/metrics/gmv_fen/drilldown",
+        "query": {
+          "month": "2026-12"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "PERIOD_NOT_CLOSED",
+            "message": "2026-12 尚未结账，暂不提供该月口径"
+          }
+        },
+        "text_preview": null
+      },
+      "checks": [
+        {
+          "label": "HTTP 状态",
+          "expected": "400",
+          "actual": "400",
+          "ok": true
+        },
+        {
+          "label": "错误码",
+          "expected": "PERIOD_NOT_CLOSED",
+          "actual": "PERIOD_NOT_CLOSED",
+          "ok": true
+        }
+      ],
+      "follow_up": null,
+      "ok": true
+    }
+  ]
+}

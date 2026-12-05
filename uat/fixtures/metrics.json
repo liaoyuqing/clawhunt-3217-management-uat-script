@@ -1,0 +1,218 @@
+{
+  "dataset_version": "1.0.0",
+  "granularity": "month",
+  "coverage": {
+    "date_from": "2026-10-01",
+    "date_to": "2026-11-30",
+    "closed_months": [
+      "2026-10",
+      "2026-11"
+    ]
+  },
+  "monthly": {
+    "2026-10": {
+      "SITE-A": {
+        "gmv_fen": 102400000,
+        "new_members": 5,
+        "active_members": 54,
+        "leads": 108,
+        "visits": 28,
+        "contracts": 5,
+        "membership_fee_fen": 5040000,
+        "service_fee_fen": 2160000,
+        "ai_weekly_active": 18
+      },
+      "SITE-B": {
+        "gmv_fen": 78400000,
+        "new_members": 3,
+        "active_members": 38,
+        "leads": 76,
+        "visits": 19,
+        "contracts": 4,
+        "membership_fee_fen": 3360000,
+        "service_fee_fen": 1680000,
+        "ai_weekly_active": 12
+      }
+    },
+    "2026-11": {
+      "SITE-A": {
+        "gmv_fen": 128640000,
+        "new_members": 6,
+        "active_members": 58,
+        "leads": 126,
+        "visits": 34,
+        "contracts": 6,
+        "membership_fee_fen": 5760000,
+        "service_fee_fen": 2880000,
+        "ai_weekly_active": 21
+      },
+      "SITE-B": {
+        "gmv_fen": 96320000,
+        "new_members": 4,
+        "active_members": 42,
+        "leads": 88,
+        "visits": 22,
+        "contracts": 5,
+        "membership_fee_fen": 4080000,
+        "service_fee_fen": 2040000,
+        "ai_weekly_active": 14
+      }
+    }
+  },
+  "deals": [
+    {
+      "deal_id": "DEAL-F-0001",
+      "site_id": "SITE-A",
+      "month": "2026-11",
+      "enterprise": "恒澜智造（虚构）",
+      "category": "智能制造采购对接",
+      "amount_fen": 32000000,
+      "signed_date": "2026-11-06",
+      "owner": "周芷宁（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0002",
+      "site_id": "SITE-A",
+      "month": "2026-11",
+      "enterprise": "鲁班精工（虚构）",
+      "category": "精密加工外协",
+      "amount_fen": 28640000,
+      "signed_date": "2026-11-11",
+      "owner": "周芷宁（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0003",
+      "site_id": "SITE-A",
+      "month": "2026-11",
+      "enterprise": "青禾云链（虚构）",
+      "category": "仓配一体化服务",
+      "amount_fen": 24000000,
+      "signed_date": "2026-11-17",
+      "owner": "吴斯远（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0004",
+      "site_id": "SITE-A",
+      "month": "2026-11",
+      "enterprise": "云栖数科（虚构）",
+      "category": "数字化改造项目",
+      "amount_fen": 18000000,
+      "signed_date": "2026-11-21",
+      "owner": "吴斯远（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0005",
+      "site_id": "SITE-A",
+      "month": "2026-11",
+      "enterprise": "曜石医疗器械（虚构）",
+      "category": "医用耗材集采",
+      "amount_fen": 16000000,
+      "signed_date": "2026-11-25",
+      "owner": "周芷宁（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0006",
+      "site_id": "SITE-A",
+      "month": "2026-11",
+      "enterprise": "拾光文创（虚构）",
+      "category": "品牌联名策划",
+      "amount_fen": 10000000,
+      "signed_date": "2026-11-28",
+      "owner": "吴斯远（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0007",
+      "site_id": "SITE-B",
+      "month": "2026-11",
+      "enterprise": "青禾云链（虚构）",
+      "category": "跨境物流对接",
+      "amount_fen": 30000000,
+      "signed_date": "2026-11-04",
+      "owner": "周芷宁（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0008",
+      "site_id": "SITE-B",
+      "month": "2026-11",
+      "enterprise": "恒澜智造（虚构）",
+      "category": "产线设备更新",
+      "amount_fen": 24320000,
+      "signed_date": "2026-11-13",
+      "owner": "吴斯远（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0009",
+      "site_id": "SITE-B",
+      "month": "2026-11",
+      "enterprise": "鲁班精工（虚构）",
+      "category": "模具联合开发",
+      "amount_fen": 18000000,
+      "signed_date": "2026-11-19",
+      "owner": "周芷宁（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0010",
+      "site_id": "SITE-B",
+      "month": "2026-11",
+      "enterprise": "云栖数科（虚构）",
+      "category": "数据中台实施",
+      "amount_fen": 14000000,
+      "signed_date": "2026-11-24",
+      "owner": "吴斯远（虚构）"
+    },
+    {
+      "deal_id": "DEAL-F-0011",
+      "site_id": "SITE-B",
+      "month": "2026-11",
+      "enterprise": "拾光文创（虚构）",
+      "category": "会务活动承办",
+      "amount_fen": 10000000,
+      "signed_date": "2026-11-27",
+      "owner": "周芷宁（虚构）"
+    }
+  ],
+  "metric_dictionary": [
+    {
+      "code": "gmv_fen",
+      "label": "资源对接成交额（分）",
+      "unit": "fen",
+      "desc": "会员企业之间经平台撮合、已签约的成交金额，自然月累计，存整数分"
+    },
+    {
+      "code": "new_members",
+      "label": "新增会员企业数",
+      "unit": "家",
+      "desc": "当月完成入会审核的会员企业数量"
+    },
+    {
+      "code": "active_members",
+      "label": "活跃会员企业数",
+      "unit": "家",
+      "desc": "当月至少一次平台互动的会员企业数量"
+    },
+    {
+      "code": "leads",
+      "label": "商机线索数",
+      "unit": "条",
+      "desc": "招商与会员运营登记的商机线索条数"
+    },
+    {
+      "code": "conversion_bp",
+      "label": "商机转化率",
+      "unit": "bp",
+      "desc": "签约合同数 / 商机线索数，按万分比整数存储"
+    },
+    {
+      "code": "revenue_fen",
+      "label": "营收（分）",
+      "unit": "fen",
+      "desc": "会员费 + 服务费合计，自然月累计，存整数分"
+    },
+    {
+      "code": "ai_weekly_active",
+      "label": "AI 助手周活用户数",
+      "unit": "人",
+      "desc": "当月末周使用过员工 AI 助手的去重人数"
+    }
+  ]
+}
