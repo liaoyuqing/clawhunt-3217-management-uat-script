@@ -4,12 +4,12 @@
   "banned": [
     {
       "id": "platform_key",
-      "pattern": "cph_",
-      "why": "平台密钥前缀"
+      "pattern": "cp[h]_",
+      "why": "平台密钥前缀（字符类拆写，避免词表自身被 git grep 命中）"
     },
     {
       "id": "bearer_header",
-      "pattern": "Bearer ",
+      "pattern": "Bea[r]er\\s",
       "why": "鉴权请求头"
     },
     {

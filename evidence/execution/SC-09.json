@@ -2,7 +2,7 @@
   "scenario": "SC-09",
   "title": "管理层只读，不能修改业务数据",
   "actor": "ACC-MGT-01",
-  "executed_at": "2026-12-05T04:59:35+00:00",
+  "executed_at": "2026-12-05T05:05:21+00:00",
   "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
   "steps": [
     {
@@ -265,7 +265,7 @@
               "method": "POST",
               "path": "/api/v1/crm/contracts",
               "code": "READ_ONLY_ROLE",
-              "at": "2026-12-05T04:59:35+00:00"
+              "at": "2026-12-05T05:05:21+00:00"
             },
             {
               "seq": 2,
@@ -274,7 +274,7 @@
               "method": "PATCH",
               "path": "/api/v1/crm/contracts/DEAL-F-0001",
               "code": "READ_ONLY_ROLE",
-              "at": "2026-12-05T04:59:35+00:00"
+              "at": "2026-12-05T05:05:21+00:00"
             },
             {
               "seq": 3,
@@ -283,7 +283,7 @@
               "method": "DELETE",
               "path": "/api/v1/crm/contracts/DEAL-F-0001",
               "code": "READ_ONLY_ROLE",
-              "at": "2026-12-05T04:59:35+00:00"
+              "at": "2026-12-05T05:05:21+00:00"
             },
             {
               "seq": 4,
@@ -292,7 +292,7 @@
               "method": "POST",
               "path": "/api/v1/crm/contracts/import",
               "code": "READ_ONLY_ROLE",
-              "at": "2026-12-05T04:59:35+00:00"
+              "at": "2026-12-05T05:05:21+00:00"
             }
           ]
         },

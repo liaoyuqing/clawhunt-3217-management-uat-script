@@ -2,7 +2,7 @@
   "scenario": "SC-04",
   "title": "查看招商面板",
   "actor": "ACC-MGT-01",
-  "executed_at": "2026-12-05T04:59:35+00:00",
+  "executed_at": "2026-12-05T05:05:21+00:00",
   "env_version": "uat-kit 1.0.0 / Python 3.11.9 / openpyxl 3.1.5 / 平台契约 v1.0（S3-DASH 接口桩）",
   "steps": [
     {

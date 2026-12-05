@@ -7,9 +7,9 @@
     "suite_version": "1.0.0",
     "target": "会员空间平台 · 管理驾驶舱（S3-DASH）接口桩 v1.0 + 员工 AI 助手只读问数",
     "dataset": "uat/fixtures（全部虚构数据，主体名统一带「（虚构）」）",
-    "started_at": "2026-12-05T04:59:35+00:00",
-    "finished_at": "2026-12-05T04:59:35+00:00",
-    "duration_ms": 16,
+    "started_at": "2026-12-05T05:05:21+00:00",
+    "finished_at": "2026-12-05T05:05:21+00:00",
+    "duration_ms": 14,
     "scenario_count": 9,
     "step_count": 43,
     "passed_steps": 43,
@@ -45,7 +45,7 @@
           "expected": "HTTP 200；north_star.code=GMV_FEN；value_fen=128640000（1,286,400.00 元）；unit=fen；scope.site_ids=[SITE-A]",
           "failure_look": "页面北极星显示为空/0；或数值与其他会所口径混淆；或返回 500 且前端停留在骨架屏",
           "status": 200,
-          "elapsed_ms": 3,
+          "elapsed_ms": 2,
           "checks": [
             {
               "label": "HTTP 状态",
